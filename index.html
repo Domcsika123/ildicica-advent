@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ildicica adventi meséje</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+/* VOICE: meleg, játékos, szerelmes – egy ajándék, nem egy alkalmazás
+   IDEA: a lovarda istállója, 24 boxajtóval – ott kezdődött minden
+   PICTURE: havas istálló éjjel, Athos kinéz a boxból, Fibi a hóban
+   COLOUR and TYPE: fenyőzöld éj, istállópiros ajtók, hófehér, rózsaszín akcentus; Baloo 2 + Nunito
+   LAYOUT: jelenet fent, alatta az ajtórács, a fejezet alulról felcsúszó lapon */
+:root{color-scheme:dark;--bg:#0f3327;--bg2:#174536;--door:#a8322d;--door2:#8a2622;--snow:#fff8ef;--ink:#fff8ef;--muted:#cfe3d8;--rose:#f5a9bd;--gold:#f6cf6b;--paper:#fff8ef;--pink:#3a1e25}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+.snowfall{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.flake{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,105vh)}}
+@media(prefers-reduced-motion:reduce){.flake{display:none}.door.today{animation:none}}
+header{position:relative;z-index:1;text-align:center;padding:20px 16px 0}
+header h1{font-size:clamp(34px,8vw,52px);color:var(--snow)}
+header h1 span{color:var(--rose)}
+.sub{color:var(--muted);margin:6px auto 0;max-width:34em;font-size:16px}
+.scene{display:block;width:min(560px,100%);height:auto;margin:10px auto 0}
+.status{display:inline-block;margin:6px 0 0;padding:6px 14px;border-radius:99px;background:var(--bg2);color:var(--gold);font-weight:800;font-size:15px}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:18px 14px 40px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}}
+.door{position:relative;aspect-ratio:3/4;border:0;border-radius:10px 10px 4px 4px;cursor:pointer;font:inherit;color:var(--snow);
+ background:linear-gradient(var(--door),var(--door2));box-shadow:inset 0 0 0 3px rgba(255,255,255,.85),inset 0 0 0 7px var(--door2),0 6px 0 #071d16;overflow:hidden;padding:0;min-height:44px}
+.door::before,.door::after{content:"";position:absolute;left:50%;top:50%;width:130%;height:4px;background:rgba(255,255,255,.75);transform:translate(-50%,-50%) rotate(53deg)}
+.door::after{transform:translate(-50%,-50%) rotate(-53deg)}
+.door .n{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--snow);color:var(--door2);display:grid;place-items:center;font:800 22px/1 "Baloo 2",sans-serif;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.door .roof{position:absolute;z-index:1;left:0;right:0;top:0;height:9px;background:#fff;border-radius:10px 10px 50% 50%/10px 10px 9px 9px}
+.door.big{grid-column:span 2;aspect-ratio:auto}
+.door.locked{filter:saturate(.75) brightness(.85)}
+.door.locked .n::after{content:"🔒";position:absolute;right:-8px;bottom:-6px;font-size:15px}
+.door.today{animation:glow 1.6s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 7px var(--door2),0 6px 0 #071d16,0 0 22px 4px var(--gold)}}
+.door.open{background:linear-gradient(#f9e7c9,#efd3a5);box-shadow:inset 0 0 0 3px var(--gold),0 6px 0 #071d16}
+.door.open::before,.door.open::after{display:none}
+.door.open .n{background:transparent;box-shadow:none;font-size:30px;width:auto;height:auto}
+.door.open .d{position:absolute;bottom:6px;left:0;right:0;text-align:center;font:800 13px/1 Nunito;color:var(--door2)}
+.door:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.foot{text-align:center;color:var(--muted);font-size:14px;margin-top:26px}
+/* lap */
+.sheet{position:fixed;inset:0;z-index:10;display:none;background:rgba(4,20,14,.7);align-items:flex-start;justify-content:center;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:3vh 0 0}
+.sheet.on{display:flex}
+.card{background:var(--paper);color:#2a1a1c;width:min(620px,100%);border-radius:22px 22px 0 0;min-height:97vh;padding:0 0 28px;animation:up .35s ease-out}
+@media(min-width:620px){.sheet{padding:4vh 0}.card{border-radius:22px;min-height:0}}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.pic{position:relative;height:210px;display:grid;place-items:center;overflow:hidden;border-radius:22px 22px 0 0}
+.pic.art{height:auto;background:#a9dbef}.pic.art svg,.pic.art img{display:block;width:100%;height:auto}.pic.art img{max-height:45vh;object-fit:cover;object-position:center 55%}
+.pic .m{font-size:92px;line-height:1;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25));position:relative;z-index:2}
+.pic .s1,.pic .s2{position:absolute;font-size:50px;z-index:2;filter:drop-shadow(0 4px 4px rgba(0,0,0,.2))}
+.pic .s1{left:14%;bottom:22px;transform:rotate(-10deg)}.pic .s2{right:14%;top:26px;transform:rotate(10deg)}
+.pic i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;opacity:.8}
+.pic .ground{position:absolute;left:-10%;right:-10%;bottom:-40px;height:80px;background:rgba(255,255,255,.85);border-radius:50%}
+.close{position:absolute;z-index:3;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:22px;cursor:pointer;color:#2a1a1c}
+.body{padding:20px clamp(18px,5vw,34px) 0}
+.kicker{color:var(--door);font-weight:800;font-size:14px}
+.body h2{font-size:clamp(28px,7vw,36px);color:#2a1a1c;margin:4px 0 12px}
+.body p{margin:0 0 12px;font-size:17px}
+.coupon{margin:18px 0 6px;border:3px dashed var(--door);border-radius:14px;padding:14px 16px;background:#fdeef2;position:relative}
+.coupon b{display:block;font:800 20px/1.1 "Baloo 2",sans-serif;color:var(--door);margin-bottom:4px}
+.coupon small{display:block;color:#7a5a60;font-size:13px;margin-top:6px}
+.letter{margin:18px 0 6px;padding:18px;border-radius:14px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.1);font-size:17px}
+.letter p{margin:0 0 10px}
+.song{display:inline-block;margin-top:8px;padding:10px 16px;border-radius:99px;background:var(--bg);color:var(--snow);text-decoration:none;font-weight:800}
+.toast{position:fixed;z-index:20;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;transition:.3s;background:var(--snow);color:#2a1a1c;padding:12px 18px;border-radius:14px;font-weight:700;max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.test{position:relative;z-index:1;background:var(--gold);color:#2a1a1c;text-align:center;font-weight:800;padding:6px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="snowfall" id="snow"></div>
+<div class="test" id="test" hidden>Teszt mód: minden ablak nyitva (csak Domcicának 😉)</div>
+<header>
+ <h1>Ildicica <span>adventi meséje</span></h1>
+ <p class="sub">24 fejezet, 24 ablak. Minden nap csak egy nyílik ki, úgyhogy türelem, doktornő! 🐴</p>
+ <svg class="scene" viewBox="0 0 560 230" role="img" aria-label="Havas istálló éjjel, Athos kinéz a boxból, Fibi a hóban">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2a20"/><stop offset="1" stop-color="#1d5141"/></linearGradient>
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8392f"/><stop offset="1" stop-color="#7f221e"/></linearGradient></defs>
+  <rect width="560" height="230" rx="18" fill="url(#sky)"/>
+  <g fill="#fff8ef"><circle cx="60" cy="40" r="2"/><circle cx="120" cy="22" r="1.5"/><circle cx="470" cy="30" r="2"/><circle cx="520" cy="70" r="1.5"/><circle cx="400" cy="18" r="1.5"/><circle cx="30" cy="90" r="1.5"/></g>
+  <circle cx="490" cy="48" r="20" fill="#fff3d6"/><circle cx="498" cy="42" r="18" fill="#174536"/>
+  <path d="M0 200 Q140 170 280 192 T560 186 V230 H0Z" fill="#fff8ef"/>
+  <path d="M60 196 L80 150 L100 196Z M490 196 L512 140 L534 196Z" fill="#2c6b52"/>
+  <path d="M66 182 L80 150 L94 182Z M496 178 L512 140 L528 178Z" fill="#fff" opacity=".85"/>
+  <rect x="160" y="100" width="240" height="100" fill="url(#wall)"/>
+  <path d="M145 104 L280 40 L415 104Z" fill="#6e1c19"/>
+  <path d="M140 106 Q280 30 420 106 L414 96 Q280 22 146 96Z" fill="#fff8ef"/>
+  <rect x="262" y="60" width="36" height="28" rx="4" fill="#f6cf6b"/><path d="M280 60 V88 M262 74 H298" stroke="#6e1c19" stroke-width="3"/>
+  <g stroke="#fff8ef" stroke-width="4" fill="none"><rect x="184" y="128" width="70" height="72"/><path d="M184 128 L254 200 M254 128 L184 200"/>
+  <rect x="306" y="150" width="70" height="50"/><path d="M306 150 L376 200 M376 150 L306 200"/></g>
+  <rect x="306" y="118" width="70" height="32" fill="#2a120f"/>
+  <path d="M322 150 Q318 120 332 108 Q340 96 350 104 L364 120 Q370 132 360 136 L348 132 L346 150Z" fill="#6b3d22"/>
+  <path d="M332 108 L330 96 L338 104Z" fill="#6b3d22"/><path d="M338 108 Q326 122 330 150" stroke="#2a1a12" stroke-width="6" fill="none"/>
+  <circle cx="350" cy="116" r="3" fill="#120a06"/><path d="M344 108 L352 112" stroke="#fff" stroke-width="2"/>
+  <g transform="translate(420 168)"><ellipse cx="20" cy="20" rx="22" ry="12" fill="#d9a36a"/><circle cx="40" cy="8" r="11" fill="#d9a36a"/>
+  <path d="M34 0 Q30 -12 38 -6Z M46 0 Q52 -10 46 -4Z" fill="#a8743f"/><circle cx="43" cy="6" r="2" fill="#2a1a12"/><circle cx="50" cy="11" r="2.5" fill="#2a1a12"/>
+  <path d="M-2 16 Q-12 6 -8 0" stroke="#d9a36a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M30 14 L48 14" stroke="#f5a9bd" stroke-width="4"/></g>
+  <text x="280" y="218" text-anchor="middle" fill="#174536" font-family="Baloo 2, sans-serif" font-weight="800" font-size="15">Lovarda · itt kezdődött minden</text>
+ </svg>
+ <div class="status" id="status"></div>
+</header>
+<main>
+ <div class="grid" id="grid"></div>
+ <p class="foot">Domcicától, Ildicicának · 2026 karácsonyára 💛</p>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="ct">
+ <article class="card" id="card"></article>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const DAYS=[
+{t:"Egy levél a lovardában",sc:["✉️","🐴","❄️"],bg:["#9fd3e8","#e8f6fb"],art:`<img src="nap1.jpg" alt="Ildicica és Domcica a havas lovardában olvassák a Mikulás levelét, mögöttük Athos">`,p:[
+"Egy csípős decemberi reggelen Ildicica épp Athost csutakolta a lovardában, amikor egy hógolyóval lepecsételt boríték pottyant a szénára. Rajta csillámos betűkkel: „Ildicicának, a világ legjobb (leendő) állatorvosának. SÜRGŐS!”",
+"A levelet maga a Mikulás írta: az északi-sarki rénszarvasok mind náthásak, a varázsszán iránytűje pedig négy darabra tört, és szétszóródott a világban. Ha karácsonyig nem kerül elő, nem lesz ajándékosztás.",
+"Domcica, aki épp már harmadszor próbált felszállni Athosra, mert az egyszerűen túl magas, átolvasta a levelet a válla fölött, és kijelentette: „Megyek veled. Én leszek az asszisztens. Meg a csomaghordó. Meg a nasifelelős.” Athos horkantott. Ez egyértelműen igen volt."]},
+{t:"Csomagolás, Domcica-módra",sc:["🧳","🐶","🍪"],bg:["#f7c6a3","#fff1e4"],p:[
+"Ildicica tíz perc alatt összepakolt: sztetoszkóp, kötszer, hőmérő, répa Athosnak, jutalomfalat Fibinek. Domcica két óra alatt pakolt össze: három pulóver, egy gumikacsa „szerencsére”, és tizennégy zacskó nasi.",
+"„Domcica, hol vannak a zoknijaid?” „Zokni? Az kell?”",
+"Fibi közben belefeküdt a bőröndbe, és nem volt hajlandó kijönni, mert ő is utazni akart. Végül megegyeztek: Fibi jön, a gumikacsa marad, a nasik fele mehet. Domcica a másik felét gyorsan megette, „hogy ne romoljon meg”. Az expedíció elindult. Első állomás: Ausztria!"]},
+{t:"A szánkós domb",sc:["🛷","⛄","🏔️"],bg:["#b9d7f0","#f4f9ff"],p:[
+"Ausztriában akkora hó volt, hogy Fibiből csak a farka látszott ki. A domb tetején egy tábla állt: „Az iránytű nyomát csak lefelé találod meg.” Ez szánkózást jelentett.",
+"Ildicica elegánsan, egyenesen, profi módon csúszott le. Domcica fordítva ült a szánkón, háttal a menetiránynak, és végig azt kiabálta, hogy „ÉN ÍGY SOKKAL JOBBAN LÁTOK!”. Egy hókupacba csapódott, ahonnan csak a lába lógott ki.",
+"De büszkén emelt fel valamit: egy aranyszínű patkót, rajta egy rejtélyes nyíllal. „Szándékosan csináltam” – mondta havas bajusszal. Senki nem hitte el."],
+c:["1 db forró csoki","Domcica készíti, tejszínhabbal és annyi pillecukorral, amennyit csak kérsz."]},
+{t:"Bütyök, a náthás rénszarvas",sc:["🦌","🤧","🍪"],bg:["#e7c9a9","#fbf0e3"],p:[
+"A patkó nyila egy kis faházhoz vezetett, ahol egy szomorú rénszarvas ült egy pléden, és tüsszögött. A nyakában névtábla: Bütyök. „Lemaradtam a csapattól” – szipogta.",
+"Ildicica azonnal letérdelt mellé, elővette a sztetoszkópot, és megvizsgálta. Láz: kicsi. Orr: piros (de ennél a fajtánál ez normális). Has: gyanúsan kerek. „Bütyök, mennyi mézeskalácsot ettél ma?” Bütyök elpirult. „Csak negyvenet.”",
+"A diagnózis: enyhe nátha és súlyos mézeskalács-túladagolás. Ildicica teát, pihenést és nulla süteményt írt fel. Domcica csendben eltette a saját mézeskalácsát. Bütyök ettől kezdve velük tartott, mert ilyen jó doktort még sosem látott."]},
+{t:"Zipline a völgy felett",sc:["🏔️","😱","🌲"],bg:["#a7d1c4","#eef8f4"],p:[
+"Bütyök elárulta, hogy valami csillogót látott a völgy túloldalán, egy csúcson. Odáig csak egy út vezetett: a zipline.",
+"Ildicica becsatolta a hevedert, és mint egy szuperhős, már suhant is át a völgy felett. Domcica következett. Becsatolta a hevedert. Kicsatolta. Megint becsatolta. Aztán elrugaszkodott, és olyan magas hangon visított végig az egész völgyön, hogy a hegyi kecskék elmenekültek.",
+"A túloldalon kijelentette: „Az Fibi volt.” Fibi, aki végig Ildicica hátizsákjában ült, sértetten nézett rá. A csúcson csak egy apró, csillogó szilánkot találtak, de az irányt mutatott: a nyom tovább vezetett."]},
+{t:"Mikulás napja",sc:["🎅","🍫","🍊"],bg:["#f2a3a3","#fff0ee"],p:[
+"December 6-án reggel a csizmájukban csoki és mandarin várta őket, mellettük pedig ott állt személyesen a Mikulás. „Hallottam, hogy meggyógyítottad Bütyököt” – mondta Ildicicának. – „Az egész Északi-sark rólad beszél.”",
+"Aztán elmagyarázta: az iránytű négy darabját a hóvihar négy helyre fújta el. Az osztrák hegyekbe, Milánóba, Szlovéniába és egy titkos helyre, amit még ő sem tud pontosan. „Ahol a legfontosabb dolgok kezdődnek” – mondta rejtélyesen.",
+"Domcica megkérdezte, hogy ő is kap-e csokit, ha nem volt egész évben jó. A Mikulás hosszan nézett rá, aztán adott neki egy virgácsot. Meg egy csokit. Félig-meddig."]},
+{t:"Hegyi gokart a Krampusszal",sc:["🏎️","😈","🏁"],bg:["#f3d27a","#fff8e2"],p:[
+"Az első darab egy hegyi gokartpálya célvonalánál volt elásva, de egy Krampusz őrizte, aki csak annak adta oda, aki legyőzi egy versenyen.",
+"Ildicica beült, meghúzta a sisakszíjat, és olyan arccal nézett előre, mint aki már nyert. Domcica is beült, és megkérdezte, melyik a gázpedál. A rajtnál a Krampusz elszáguldott, Ildicica utána, Domcica pedig az első kanyarban beleállt egy szalmabálába.",
+"A célban Ildicica két kocsihosszal verte meg a Krampuszt, aki duzzogva ugyan, de átadta a díjat. Domcica harmadik lett. Hárman indultak."],
+c:["1 db „Te választasz” nap","Közös program, amit te találsz ki, Domcica pedig egy szó panasz nélkül csinálja."]},
+{t:"Rozé kacsa a hegyi kunyhóban",sc:["🦆","🍷","🏠"],bg:["#e3b6a0","#fdf0e9"],p:[
+"A győzelmet egy hegyi kunyhóban ünnepelték. Az első iránytűdarab ott világított az asztal közepén, mint egy kis aranycsillag. Ildicica azonnal tudta, mit rendel: kacsát. A pincér megkérdezte, mennyire kéri átsütve. Ildicica komolyan a szemébe nézett: „Rozéra. Pontosan rozéra.” A pincér tisztelettel meghajolt.",
+"Amikor megjött a kacsa, Domcica egy óvatlan pillanatban a villájával közelített a tányérjához. Egyetlen pillantás volt csak, de Domcica azóta tudja, milyen egy oroszlán szemébe nézni. Végül kapott egy falatot. Egy kicsit. A szélét.",
+"Athos az ablakon át figyelt, és répát kért. Egy darab megvan, még három van hátra!"]},
+{t:"Irány Milánó!",sc:["🍕","🕊️","⛪"],bg:["#a9d8a8","#f9f2e6"],p:[
+"Az iránytű dél felé mutatott, úgyhogy irány Olaszország! Athos patái csattogtak a Dóm terén, Fibi pedig azonnal a galambokra vetette magát. A galambok nem ijedtek meg, inkább körbeállták, és Fibi lett a tér legnépszerűbb kutyája.",
+"Domcica közben próbált olaszul pizzát rendelni: „Una pizza… grande… molto… capisci… ciao?” A pincér egy kakaót hozott neki.",
+"Ildicica eközben kézzel-lábbal megbeszélte egy nénivel, merre van a város legrejtélyesebb divatháza, mert a Mikulás szerint a második darab „ott van, ahol minden csillog”."]},
+{t:"Athos, a topmodell",sc:["🐴","✨","👗"],bg:["#d9b8e8","#f8effc"],p:[
+"A divatházban épp nagy bemutató zajlott. A tervező, egy hatalmas napszemüveges úr, meglátta Athost, és felkiáltott: „Ő az! Ő lesz a kollekció arca!”",
+"Athost felöltöztették egy bársonykabátba, Fibit egy apró kötött sálba, és végigvonultak a kifutón. Athos úgy lépkedett, mintha egész életében ezt csinálta volna. Fibi a farkával integetett. A közönség tombolt.",
+"Domcicát véletlenül szintén kiküldték a kifutóra, mert azt hitték, ő a lovászfiú. Elesett. Ezt is megtapsolták, mert azt hitték, performansz. A bemutató végén Ildicica észrevette, hogy a tervező kalapján valami furcsán csillog…"]},
+{t:"Fagyi és egy sántító kutya",sc:["🍨","🍦","🐶"],bg:["#f6c1cf","#fff2f5"],p:[
+"Kiderült, hogy a csillogás csak egy flitteres masni volt. Kár. De a tervező annyira hálás volt a sikerért, hogy meghívta őket fagyizni. Ildicica pisztáciát és csokit kért. Domcica nyolc gombócot, mert „Olaszországban ez kötelező”. A harmadiknál feladta. Fibi segített neki.",
+"Közben a tervező elmesélte, hogy van egy kis kutyája, Pepe, aki napok óta sántít, és egyetlen állatorvos sem tudott rajta segíteni.",
+"Ildicica letette a fagyit. „Hol van Pepe?” – kérdezte azzal a nézéssel, amiből Domcica mindig tudja, hogy most valami fontos következik."],
+c:["1 db olasz randi","Pizza és fagyi, Domcica fizet, és ezúttal nem rendel nyolc gombócot."]},
+{t:"Pepe mancsa",sc:["🐕","🩹","✨"],bg:["#c8e0a8","#f5fbec"],p:[
+"Pepe egy pici, bozontos kutya volt, és tényleg sántított. Ildicica letérdelt, megsimogatta, beszélt hozzá, és óvatosan megnézte a mancsát.",
+"Az orvosok mindent megvizsgáltak, csak egy helyre nem néztek: a talppárnák közé. Ildicica igen. Ott, a bunda alá beszorulva csillogott valami: a második iránytűdarab! Pepe valahol a városban rálépett, és azóta hordta magával.",
+"Ildicica kiszedte, bekötözte a mancsot, Pepe pedig azonnal körbeszaladta a szobát örömében. A tervező sírt. Domcica is, de ő azt mondta, csak a pisztáciafagyi miatt. Két darab megvan! Még kettő."]},
+{t:"Sátorállítás Szlovéniában",sc:["⛺","🌲","🐴"],bg:["#8fcfc0","#eaf8f4"],p:[
+"A harmadik darab egy szlovéniai, smaragdzöld folyó partjára húzta az iránytűt. Ott sátorban kellett éjszakázni. Domcica kijelentette, hogy a sátorállítás „férfimunka”, Ildicica csak üljön le nyugodtan.",
+"Negyven perc múlva a sátor fejjel lefelé állt, az egyik rúd a fán lógott, Domcica pedig valahogy belülről bezárta magát. Ildicica öt perc alatt mindent szétszedett és tökéletesen felállított.",
+"Domcica kimászott, megnézte, és azt mondta: „Na látod, előkészítettem neked.” Fibi rögtön beköltözött a hálózsák legmelegebb sarkába, Athos pedig a sátor mellett őrködött, mint egy igazi lovag."]},
+{t:"Éjszakai zajok",sc:["🌌","⭐","🥨"],bg:["#3c4f8a","#8fa3d6"],p:[
+"Éjjel valami zörgött a sátor előtt. Ropogás, csámcsogás, szuszogás. Domcica megmerevedett. „Ildicica. Ez egy medve. Biztos medve. Mondd meg Fibinek, hogy szeretem.”",
+"Ildicica bekapcsolta a fejlámpát és kinézett. Athos állt ott, fejjel Domcica nasis zacskójában, és boldogan ropogtatta a perecet. „A medvéd megette a vacsorádat” – közölte Ildicica.",
+"Utána már nem tudtak elaludni, ezért kiültek a sátor elé. Annyi csillag volt az égen, mint még soha. Domcica halkan dúdolni kezdte a dalukat, Ildicica a vállára hajtotta a fejét, és egy darabig senki nem szólt semmit. Még Athos sem ropogtatott."],
+song:["Hallgasd meg most ezt 🎶","https://www.youtube.com/results?search_query=Hey+There+Delilah+Plain+White+T%27s"]},
+{t:"Rafting!",sc:["🛶","🌊","🦫"],bg:["#7fc4d8","#e6f6fb"],p:[
+"Reggel jött a rafting. A folyón egy hód úszott el mellettük, a szájában valami csillogóval, és már el is tűnt egy kanyarban. „Utána!” – kiáltotta Ildicica.",
+"Ildicica erős, egyenletes csapásokkal evezett, Domcica lelkesen, csak sajnos néha rossz irányba. Az első zúgónál a csónak megbillent, és Domcica egy elegáns hátraszaltóval a vízbe repült.",
+"Ildicica gondolkodás nélkül elkapta a mentőmellénye hátulját, és egy mozdulattal visszarántotta, ahogy egy makacs lovat szokás. Domcica csurom vizesen ült vissza, és azt mondta: „Ez volt életem legromantikusabb pillanata.” Aztán tüsszentett."]},
+{t:"Doktornő, túlélem?",sc:["🤒","🍵","🦌"],bg:["#f0c9a0","#fdf3e8"],p:[
+"Domcica természetesen megfázott. Ildicica bebugyolálta egy pokrócba, teát adott neki, és megmérte a lázát: 37,1 fok. Domcica szerint ez „kritikus”.",
+"„Doktornő, túlélem?” – kérdezte drámaian. „Ha abbahagyod a nyafogást, talán” – mondta Ildicica, de közben megpuszilta a homlokát.",
+"Bütyök, aki még mindig kicsit náthás volt, mellé feküdt a pokrócra, és együtt szipogtak. Ildicica így lett egy napon belül két beteg kezelőorvosa. Domcica szerint ő volt a jobb páciens. Bütyök szerint nem."],
+c:["1 db hosszú masszázs","Domcica adja, és akkor váltod be, amikor csak akarod."]},
+{t:"A hód fogfájása",sc:["🦫","🦷","✨"],bg:["#c9b08c","#f7efe3"],p:[
+"Másnap megtalálták a hódot a gátjánál. Szomorúan ült, az arca feldagadt. Kiderült, hogy a csillogó iránytűdarabot finom falatnak hitte, ráharapott, és azóta fájt a foga.",
+"Ildicica nem ijedt meg: türelmesen megnyugtatta, óvatosan belenézett a szájába, és megállapította, hogy csak egy kis szilánk szorult be. Egy csipesszel kivette. A hód boldogan csapott a farkával a vízre, és pont telibe találta Domcicát.",
+"Hálából odaadta a harmadik darabot. Domcica szerint ez már a második alkalom volt ezen a héten, hogy a folyó őt választotta. Már csak egy darab hiányzik!"]},
+{t:"Hazafelé, üres kézzel?",sc:["🏡","🔍","🐶"],bg:["#e6c2a6","#fcf2ea"],p:[
+"Az iránytű három darabja hazafelé mutatott. De hova pontosan? A Mikulás csak annyit mondott: „Ahol a legfontosabb dolgok kezdődnek.”",
+"Hazaérve mindent átkutattak. Domcica átnézte a hűtőt (kétszer, alaposan, közben evett is). Ildicica átnézte a szekrényeket, a fiókokat, még a mosógépet is. Athos átnézte a répás zsákot, de az inkább csak uzsonna volt. Semmi.",
+"Közben Fibi furcsán viselkedett. Valahányszor szóba került a kert, elfordította a fejét, és ártatlanul nézett a plafonra. Ildicica, aki rengeteg állatot ismer, összehúzta a szemét. „Fibi…” – mondta lassan. Fibi nagyon gyorsan csóválni kezdett."]},
+{t:"Fibi titka",sc:["🐶","🧦","🎾"],bg:["#b6d9a0","#f2faec"],p:[
+"Fibi nem bírta sokáig. Kirohant a kertbe, és ásni kezdett. Sár repült mindenfelé, főleg Domcicára. Előkerült egy csont, egy zokni (Domcicáé, régóta kereste), egy teniszlabda… és valami kicsi, csillogó, aranyszínű.",
+"A negyedik darab? Ildicica megnézte. Nem. Csak egy cukorkapapír. Fibi zavartan nézett rájuk, mintha ő is meglepődött volna.",
+"Domcica megsimogatta. „Semmi baj, Fibi. Te is próbálkoztál.” Fibi ezért kapott egy jutalomfalatot. Meg még kettőt. Domcica egy zoknit."],
+c:["1 db reggeli ágyba","Palacsintával és kávéval. Fibi nem eheti meg."]},
+{t:"Ahol minden kezdődött",sc:["🛋️","💡","❤️"],bg:["#f3b8a8","#fff0ea"],p:[
+"Este Ildicica a kanapén ült, és a három darabot forgatta. „Ahol a legfontosabb dolgok kezdődnek…” – mondta félhangosan.",
+"Domcica felkapta a fejét. „Ildicica. Hol kezdődött a legfontosabb dolog az én életemben?” Ildicica ránézett, és egyszerre mondták ki: „A lovardában!”",
+"Domcica azonnal elindult az ajtó felé. Kabát nélkül. Papucsban. Ildicica visszahúzta, ráadta a kabátot, a kezébe nyomta a cipőjét, és csak utána indultak el. Athos már az ajtóban várt, mintha mindig is tudta volna."]},
+{t:"A lovardában",sc:["🐴","💫","🧭"],bg:["#c7a6d9","#f6effb"],p:[
+"A lovarda csendes volt és hófehér. Domcica megállt a karám mellett. „Itt álltam, amikor először megláttalak. Athoson ültél, és azt gondoltam, ő a legszerencsésebb ló a világon.”",
+"Ildicica elnevette magát, de a szeme csillogott. Ebben a pillanatban az iránytű három darabja felizzott a zsebében, és a régi nyereg alól kigördült a negyedik. Mindvégig itt volt. Ott, ahol minden elkezdődött.",
+"A négy darab egy villanással összeforrt, és az iránytű mutatója egyenesen felfelé fordult. Az égbe. Az Északi-sark felé."]},
+{t:"Az északi-sarki rendelő",sc:["🦌","🩺","🦌"],bg:["#a8d4ea","#f0f9fd"],p:[
+"Athos egy dobbantással a levegőbe emelkedett: kiderült, hogy karácsonykor a lovak is tudnak repülni, ha nagyon akarják. Fibi Ildicica ölében ült, Domcica hátul kapaszkodott, és ezúttal tényleg ő visított.",
+"Az Északi-sarkon nyolc náthás rénszarvas várta őket. Ildicica feltűrte a pulóvere ujját, és munkához látott: lázmérés, tea, orrcsepp, simogatás. Domcica volt az asszisztens: zsebkendőt adogatott, és vigasztalóan veregette a rénszarvasok vállát.",
+"Estére minden rénszarvas meggyógyult, Bütyök pedig büszkén mesélte mindenkinek, hogy ő volt az első páciens."],
+c:["1 db „Domcica egész nap az asszisztensed”","Bármit kérsz aznap, ő hozza, viszi, intézi."]},
+{t:"Tiszteletbeli főállatorvos",sc:["🎅","🏅","🎉"],bg:["#f3d27a","#fff7df"],p:[
+"December 23-án a Mikulás ünnepséget rendezett. A manók énekeltek, a rénszarvasok sorfalat álltak, és a Mikulás aranyérmet akasztott Ildicica nyakába. „Ildicica, mostantól te vagy az Északi-sark tiszteletbeli főállatorvosa.”",
+"Az egész sark tapsolt. Athos büszkén felnyerített, Fibi körbeszaladta a termet. Aztán a Mikulás Domcicához fordult: „És te, fiam…” Domcica kihúzta magát. „…te vagy a legjobb nasifelelős, akit valaha láttam.” Domcica meghatódott.",
+"Az ünnepi vacsorán persze rozé kacsa volt. És ezúttal Domcica a saját tányérjáról evett."]},
+{t:"Boldog karácsonyt, Ildicica!",sc:["🎄","💛","🐴"],bg:["#c0392b","#f6cf6b"],p:[
+"Karácsony reggelén hazaértek. Athos az istállóban szundikált, Fibi a fa alatt horkolt, a kandallóban pattogott a tűz. Ildicica és Domcica a kanapén ültek, a nagy kaland után végre csendben.",
+"A Mikulás iránytűje a fán lógott díszként, és most egyenesen Ildicicára mutatott. Domcica elmosolyodott: „Látod? Még a varázsiránytű is tudja, hol van az én helyem.”",
+"És ezzel vége a mesének. De a mi történetünknek nem, annak még csak az elején tartunk."],
+letter:["Drága Ildicicám!",
+"Ez a mese kitalált, de minden, ami igaz benne, rólad szól: hogy határozott vagy, okos, szorgalmas, és a világ legaranyosabb embere. Hogy minden állat megérzi, mennyire szereted, és egyszer te leszel a legjobb állatorvos, akit ismerek.",
+"Köszönöm a szánkózást, a zipline-t, a gokartot, Milánót, a sátrat a folyóparton, és mindent, ami ezek között történt. És köszönöm, hogy akkor a lovardában rám néztél.",
+"Boldog karácsonyt! Szeretlek.<br>– Domcicád"],
+song:["A mi dalunk 🎶","https://www.youtube.com/results?search_query=Ordinary+Alex+Warren"]}
+];
+const ORDER=[7,19,3,14,22,11,1,16,9,24,5,20,13,2,18,8,23,6,12,17,4,21,10,15];
+const test=location.hash==="#domcica-teszt";
+const now=new Date(),Y=now.getFullYear(),M=now.getMonth(),D=now.getDate();
+const isOpenable=d=>test||(d===1&&Y===2026&&M===10&&D===30)||Y>2026||(Y===2026&&M===11&&D>=d);
+const todayN=(Y===2026&&M===11&&D<=24)?D:0;
+let seen=[];try{seen=JSON.parse(localStorage.getItem("ildi-advent")||"[]")}catch(e){}
+const save=()=>{if(test)return;try{localStorage.setItem("ildi-advent",JSON.stringify(seen))}catch(e){}};
+const $=id=>document.getElementById(id);
+if(test)$("test").hidden=false;
+const st=$("status");
+if(Y<2026||(Y===2026&&M<11)){const days=Math.ceil((new Date(2026,11,1)-now)/864e5);st.textContent=days<=1?"Holnap nyílik az első ablak! ✨":`Még ${days} alvás az első ablakig ✨`}
+else if(todayN)st.textContent=todayN===24?"Ma van karácsony! Nyisd ki a nagyot 🎄":`Ma a ${todayN}. ablak nyílik ✨`;
+else st.textContent="Minden ablak nyitva 💛";
+const grid=$("grid");
+grid.innerHTML=ORDER.map(d=>{const ok=isOpenable(d),o=seen.includes(d)&&ok;
+ const cls=["door",d===24?"big":"",ok?"":"locked",d===todayN&&!o?"today":"",o?"open":""].join(" ");
+ const lab=o?`<span class="n">${DAYS[d-1].sc[0]}</span><span class="d">${d}.</span>`:`<span class="roof"></span><span class="n">${d}</span>`;
+ return `<button class="${cls}" data-d="${d}" aria-label="${d}. ablak${ok?"":" (még zárva)"}">${lab}</button>`}).join("");
+const toast=$("toast");let tt;
+const say=m=>{toast.textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),2600)};
+const sheet=$("sheet"),card=$("card");
+const dots=()=>Array.from({length:14},(_,i)=>`<i style="left:${(i*37)%100}%;top:${(i*53)%90}%"></i>`).join("");
+const open=d=>{const x=DAYS[d-1];
+ let h=(x.art?`<div class="pic art">${x.art}`:`<div class="pic" style="background:linear-gradient(160deg,${x.bg[0]},${x.bg[1]})">${dots()}<div class="ground"></div>
+ <span class="s1">${x.sc[1]}</span><span class="m">${x.sc[0]}</span><span class="s2">${x.sc[2]}</span>`)+`
+ <button class="close" id="x" aria-label="Bezárás">✕</button></div>
+ <div class="body"><div class="kicker">December ${d}. · ${d}. fejezet</div><h2 id="ct">${x.t}</h2>${x.p.map(p=>`<p>${p}</p>`).join("")}`;
+ if(x.c)h+=`<div class="coupon"><b>🎟️ Kupon: ${x.c[0]}</b>${x.c[1]}<small>Beváltható: Domcicánál, bármikor. Lejárat: soha.</small></div>`;
+ if(x.letter)h+=`<div class="letter">${x.letter.map(p=>`<p>${p}</p>`).join("")}</div>`;
+ if(x.song)h+=`<a class="song" href="${x.song[1]}" target="_blank" rel="noopener">${x.song[0]}</a>`;
+ h+=`</div>`;card.innerHTML=h;sheet.classList.add("on");sheet.scrollTop=0;$("x").focus();
+ $("x").addEventListener("click",close)};
+const close=()=>{sheet.classList.remove("on");location.reload()};
+sheet.addEventListener("click",e=>{if(e.target===sheet)close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sheet.classList.contains("on"))close()});
+grid.addEventListener("click",e=>{const b=e.target.closest(".door");if(!b)return;const d=+b.dataset.d;
+ if(!isOpenable(d)){const left=(Y===2026&&M===11)?d-D:null;
+  say(left?`Még ${left} alvás, Ildicica! 😴 Ez december ${d}-én nyílik.`:`Ez december ${d}-én nyílik. Türelem, doktornő! 🐴`);return}
+ if(!seen.includes(d)){seen.push(d);save()}open(d)});
+window.addEventListener("hashchange",()=>location.reload());
+const sn=$("snow");sn.innerHTML=Array.from({length:28},(_,i)=>`<span class="flake" style="left:${(i*41)%100}%;animation-duration:${8+(i*7)%10}s;animation-delay:-${(i*3)%12}s;transform:scale(${.5+(i%4)/4})"></span>`).join("");
+}
+</script>
+</body>
+</html>
