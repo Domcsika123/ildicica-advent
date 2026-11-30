@@ -72,6 +72,21 @@ main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:18px 14px
 .letter{margin:18px 0 6px;padding:18px;border-radius:14px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.1);font-size:17px}
 .letter p{margin:0 0 10px}
 .song{display:inline-block;margin-top:8px;padding:10px 16px;border-radius:99px;background:var(--bg);color:var(--snow);text-decoration:none;font-weight:800}
+.riddle{margin:22px 0 4px;padding:16px;border-radius:14px;background:#174536;color:#fff8ef}
+.riddle b{display:block;font:800 19px/1.2 "Baloo 2",sans-serif;color:#f6cf6b;margin-bottom:6px}
+.riddle p{font-size:17px;margin:0 0 10px}
+.riddle form{display:flex;gap:8px;flex-wrap:wrap}
+.riddle input{flex:1 1 160px;min-height:44px;border-radius:10px;border:2px solid #f6cf6b;padding:8px 12px;font:600 16px Nunito,sans-serif;background:#fff8ef;color:#2a1a1c}
+.riddle button{min-height:44px;border:0;border-radius:10px;padding:0 16px;font:800 16px Nunito,sans-serif;background:#f6cf6b;color:#2a1a1c;cursor:pointer}
+.riddle .hint{background:none;color:#cfe3d8;text-decoration:underline;padding:0;min-height:44px;font-weight:600}
+.riddle .msg{margin-top:8px;font-weight:700;min-height:1.4em}
+.riddle .got{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:10px;background:#f6cf6b;color:#a8322d;font:800 28px/1 "Baloo 2",sans-serif;margin-left:6px;vertical-align:middle}
+.secret{margin:18px auto 0;max-width:520px;text-align:center}
+.secret h3{font:800 17px/1.2 "Baloo 2",sans-serif;color:#f6cf6b;margin:0 0 8px}
+.secret .row{display:flex;justify-content:center;gap:4px;margin-bottom:6px;flex-wrap:wrap}
+.secret .t{width:26px;height:32px;border-radius:6px;background:#174536;color:#cfe3d8;display:grid;place-items:center;font:800 17px/1 "Baloo 2",sans-serif}
+.secret .t.ok{background:#fff8ef;color:#a8322d}
+.secret small{color:#cfe3d8;font-size:13px}
 .toast{position:fixed;z-index:20;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;transition:.3s;background:var(--snow);color:#2a1a1c;padding:12px 18px;border-radius:14px;font-weight:700;max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .test{position:relative;z-index:1;background:var(--gold);color:#2a1a1c;text-align:center;font-weight:800;padding:6px;font-size:14px}
@@ -108,6 +123,7 @@ main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:18px 14px
   <text x="280" y="218" text-anchor="middle" fill="#174536" font-family="Baloo 2, sans-serif" font-weight="800" font-size="15">Lovarda · itt kezdődött minden</text>
  </svg>
  <div class="status" id="status"></div>
+ <div class="secret" id="secret"></div>
 </header>
 <main>
  <div class="grid" id="grid"></div>
@@ -230,6 +246,36 @@ letter:["Drága Ildicicám!",
 song:["A mi dalunk 🎶","https://www.youtube.com/results?search_query=Ordinary+Alex+Warren"]}
 ];
 const PRE=DAYS.map(x=>{const m=x.art&&x.art.match(/src="([^"]+)"/);if(!m)return null;const i=new Image();i.src=m[1];return i});
+const SECRET=[..."BOLDOGKARÁCSONYTILDICICA"],WORDS=[6,10,8];
+const Q=[
+["Ki írta a hógolyóval lepecsételt levelet?","Piros ruha, fehér szakáll…",["mikulas","telapo"]],
+["Hány zacskó nasit pakolt be Domcica?","Több, mint tíz, kevesebb, mint tizenöt.",["14","tizennegy"]],
+["Mit talált Domcica a hókupacban?","Athos lábán is van belőle négy.",["patko"]],
+["Mi a náthás rénszarvas neve?","Ilyen lehet a lábujjon is…",["butyok"]],
+["Kire fogta Domcica a visítást?","Négy lába van és ugat.",["fibi"]],
+["Mit kapott Domcica a csoki mellé a Mikulástól?","Rossz gyerekek kapják.",["virgacs"]],
+["Ki ellen versenyzett Ildicica a gokartpályán?","A Mikulás szarvas, ijesztő segítője.",["krampusz"]],
+["Hogyan kérte Ildicica a kacsát?","Egy színe van, és egy borfajta is.",["roze"]],
+["Mit hozott a pincér Domcicának pizza helyett?","Barna, meleg, édes ital.",["kakao"]],
+["Ki lett a divatbemutatón a kollekció arca?","Négy patája van, és nagyon jól áll neki a bársony.",["athos"]],
+["Hány gombóc fagyit rendelt Domcica?","Kétszer négy.",["8","nyolc"]],
+["Hogy hívják a sántító kis kutyát?","Olaszos név, négy betű.",["pepe"]],
+["Hogyan állt a sátor, amikor Domcica felállította?","Pont fordítva, mint kellene.",["fejjel","fordit","fejtetore"]],
+["Mit evett meg a „medve” Domcica zacskójából?","Sós, csavart, ropogós.",["perec"]],
+["Melyik állat úszott el a csillogó darabbal?","Fákat rág és gátat épít.",["hod"]],
+["Hány fokos volt Domcica „kritikus” láza?","Harminchét egész valamennyi.",["371","37,1","37.1"]],
+["Mi fájt a hódnak?","Ezzel rágja a fát.",["fog"]],
+["Hányszor nézte át Domcica a hűtőt?","Egynél több, háromnál kevesebb.",["2","ketszer","ket"]],
+["Kié volt a zokni, amit Fibi kiásott?","Aki nem tudta, hogy zokni is kell.",["domcica"]],
+["Hol kezdődött minden kettőtök között?","Ott, ahol Athos lakik.",["lovard"]],
+["Mi alól gördült ki a negyedik darab?","Ebbe ülsz bele lovaglásnál.",["nyereg","nyerge"]],
+["Hány náthás rénszarvas várta őket az Északi-sarkon?","Ugyanannyi, ahány gombóc fagyit Domcica rendelt.",["8","nyolc"]],
+["Milyen címet kapott Ildicica a Mikulástól?","Tiszteletbeli fő-…",["allatorvos"]],
+["Kire mutat most a varázsiránytű?","A világ legaranyosabb lánya. 💛",["ildi"]]
+];
+const norm=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9,.]/g,"");
+let solved=[];try{solved=JSON.parse(localStorage.getItem("ildi-rejtveny")||"[]")}catch(e){}
+const saveS=()=>{if(test)return;try{localStorage.setItem("ildi-rejtveny",JSON.stringify(solved))}catch(e){}};
 const ORDER=[7,19,3,14,22,11,1,16,9,24,5,20,13,2,18,8,23,6,12,17,4,21,10,15];
 const test=location.hash==="#domcica-teszt";
 const now=new Date(),Y=now.getFullYear(),M=now.getMonth(),D=now.getDate();
@@ -243,6 +289,8 @@ const st=$("status");
 if(Y<2026||(Y===2026&&M<11)){const days=Math.ceil((new Date(2026,11,1)-now)/864e5);st.textContent=days<=1?"Holnap nyílik az első ablak! ✨":`Még ${days} alvás az első ablakig ✨`}
 else if(todayN)st.textContent=todayN===24?"Ma van karácsony! Nyisd ki a nagyot 🎄":`Ma a ${todayN}. ablak nyílik ✨`;
 else st.textContent="Minden ablak nyitva 💛";
+{let i=0;const rows=WORDS.map(n=>{const r=SECRET.slice(i,i+n).map((ch,k)=>{const d=i+k+1,ok=solved.includes(d);return `<span class="t${ok?" ok":""}" title="${d}. nap">${ok?ch:"?"}</span>`}).join("");i+=n;return `<div class="row">${r}</div>`}).join("");
+$("secret").innerHTML=`<h3>🔐 Titkos üzenet</h3>${rows}<small>Minden megfejtett rejtvény ad egy betűt. Karácsonyra összeáll!</small>`}
 const grid=$("grid");
 grid.innerHTML=ORDER.map(d=>{const ok=isOpenable(d),o=seen.includes(d)&&ok;
  const cls=["door",d===24?"big":"",ok?"":"locked",d===todayN&&!o?"today":"",o?"open":""].join(" ");
@@ -260,8 +308,17 @@ const open=d=>{const x=DAYS[d-1];
  if(x.c)h+=`<div class="coupon"><b>🎟️ Kupon: ${x.c[0]}</b>${x.c[1]}<small>Beváltható: Domcicánál, bármikor. Lejárat: soha.</small></div>`;
  if(x.letter)h+=`<div class="letter">${x.letter.map(p=>`<p>${p}</p>`).join("")}</div>`;
  if(x.song)h+=`<a class="song" href="${x.song[1]}" target="_blank" rel="noopener">${x.song[0]}</a>`;
+ {const q=Q[d-1],ok=solved.includes(d);
+ h+=`<div class="riddle" id="rd"><b>🔍 Napi rejtvény</b><p>${q[0]}</p>`+(ok?`<div class="msg">Megfejtve! A mai betű:<span class="got">${SECRET[d-1]}</span></div>`:
+ `<form id="rf"><input id="ri" autocomplete="off" placeholder="Írd ide a választ" aria-label="Válasz"><button>Megfejtem</button></form><button class="hint" id="rh" type="button">Kérek egy tippet</button><div class="msg" id="rm" role="status"></div>`)+`</div>`}
  h+=`</div>`;card.innerHTML=h;sheet.classList.add("on");sheet.scrollTop=0;$("x").focus();
- $("x").addEventListener("click",close)};
+ $("x").addEventListener("click",close);
+ const rf=$("rf");if(rf){let miss=0;
+  $("rh").addEventListener("click",()=>{$("rm").textContent="Tipp: "+Q[d-1][1]});
+  rf.addEventListener("submit",e=>{e.preventDefault();const v=norm($("ri").value);if(!v)return;
+   if(Q[d-1][2].some(a=>v.includes(norm(a)))){if(!solved.includes(d)){solved.push(d);saveS()}
+    $("rd").innerHTML=`<b>🔍 Napi rejtvény</b><p>${Q[d-1][0]}</p><div class="msg">Ügyes vagy, doktornő! 🎉 A mai betű:<span class="got">${SECRET[d-1]}</span></div>`}
+   else{miss++;$("rm").textContent=miss<3?"Nem egészen… próbáld újra! 🐴":"Hmm, nézd meg még egyszer a mai fejezetet, vagy kérj tippet! 😉"}})}};
 const close=()=>{sheet.classList.remove("on");location.reload()};
 sheet.addEventListener("click",e=>{if(e.target===sheet)close()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sheet.classList.contains("on"))close()});
