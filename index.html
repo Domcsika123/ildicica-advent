@@ -158,7 +158,8 @@ const DAYS=[
 {t:"Csomagolás, Domcica-módra",sc:["🧳","🐶","🍪"],bg:["#f7c6a3","#fff1e4"],art:`<img src="nap2.jpg" alt="Ildicica pakolja az állatorvosi táskát, Fibi a bőröndben ül, Domcica értetlenül áll a csokismazsi-halom mellett">`,p:[
 "Ildicica tíz perc alatt összepakolt: sztetoszkóp, kötszer, hőmérő, répa Athosnak, jutalomfalat Fibinek. Domcica két óra alatt pakolt össze: három pulóver, egy úszószemüveg („hátha lesz medence”), és tizennégy zacskó csokismazsi.",
 "„Domcica, hol vannak a zoknijaid?” „Zokni? Az kell?”",
-"Fibi közben belefeküdt a bőröndbe, és nem volt hajlandó kijönni, mert ő is utazni akart. Végül megegyeztek: Fibi jön, az úszószemüveg marad, a csokismazsi fele mehet. Domcica a másik felét gyorsan megette, „hogy ne romoljon meg”. Az expedíció elindult. Első állomás: Ausztria!"]},
+"Fibi közben belefeküdt a bőröndbe, és nem volt hajlandó kijönni, mert ő is utazni akart. Végül megegyeztek: Fibi jön, az úszószemüveg marad, a csokismazsi fele mehet. Domcica a másik felét gyorsan megette, „hogy ne romoljon meg”. Az expedíció elindult. Első állomás: Ausztria!"],
+c:["Csütörtökön pestós ciabatta lesz a vacsi! 🥪","Ezt a kupont nem kell beváltani, automatikusan jár.","Időpont: csütörtök este. Lejárat: amint elfogyott."]},
 {t:"A szánkós domb",sc:["🛷","⛄","🏔️"],bg:["#b9d7f0","#f4f9ff"],p:[
 "Ausztriában akkora hó volt, hogy Fibiből csak a farka látszott ki. A domb tetején egy tábla állt: „Az iránytű nyomát csak lefelé találod meg.” Ez szánkózást jelentett.",
 "Ildicica elegánsan, egyenesen, profi módon csúszott le. Domcica fordítva ült a szánkón, háttal a menetiránynak, és végig azt kiabálta, hogy „ÉN ÍGY SOKKAL JOBBAN LÁTOK!”. Egy hókupacba csapódott, ahonnan csak a lába lógott ki.",
@@ -352,7 +353,7 @@ const open=d=>{const x=DAYS[d-1];
  <span class="s1">${x.sc[1]}</span><span class="m">${x.sc[0]}</span><span class="s2">${x.sc[2]}</span>`)+`
  <button class="close" id="x" aria-label="Bezárás">✕</button></div>
  <div class="body"><div class="kicker">December ${d}. · ${d}. fejezet</div><h2 id="ct">${x.t}</h2>${x.p.map(p=>`<p>${p}</p>`).join("")}`;
- if(x.c)h+=`<div class="coupon"><b>🎟️ Kupon: ${x.c[0]}</b>${x.c[1]}<small>Beváltható: Domcicánál, bármikor. Lejárat: soha.</small></div>`;
+ if(x.c)h+=`<div class="coupon"><b>🎟️ Kupon: ${x.c[0]}</b>${x.c[1]}<small>${x.c[2]||"Beváltható: Domcicánál, bármikor. Lejárat: soha."}</small></div>`;
  if(x.letter)h+=`<div class="letter">${x.letter.map(p=>`<p>${p}</p>`).join("")}</div>`;
  if(x.song)h+=`<a class="song" href="${x.song[1]}" target="_blank" rel="noopener">${x.song[0]}</a>`;
  {const q=Q[d-1],ok=solved.includes(d);
