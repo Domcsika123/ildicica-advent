@@ -89,6 +89,19 @@ main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:18px 14px
 .riddle .key{flex:1 1 0;max-width:38px;min-height:46px;padding:0;border-radius:7px;background:#e9e2d4;color:#2a1a1c;font:800 15px Nunito,sans-serif}
 .riddle .key.wide{max-width:58px;flex-basis:48px}.riddle .key.g{background:#3a9d5d;color:#fff}.riddle .key.y{background:#d9a62e;color:#fff}.riddle .key.x{background:#4d5c56;color:#cfd8d3}
 .riddle .retry{display:block;margin:10px auto 0;max-width:none;padding:0 18px}
+.clues{margin:0 0 14px;padding-left:0;list-style:none;display:grid;gap:8px}
+.clues li{background:rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;font-size:16px;line-height:1.45}.clues b{color:#f6cf6b}
+.lock{position:relative;width:min(300px,100%);margin:34px auto 6px}
+.shackle{position:absolute;left:50%;top:-38px;width:120px;height:80px;margin-left:-60px;border:14px solid #c9ccd1;border-bottom:0;border-radius:60px 60px 0 0;transition:transform .5s;z-index:0}
+.lock.opened .shackle{transform:translateY(-22px) translateX(28px) rotate(18deg)}
+.lbody{position:relative;z-index:1;background:linear-gradient(#f6cf6b,#d9a62e);border-radius:16px;padding:16px 12px 14px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.15)}
+.dials{display:flex;justify-content:center;gap:8px}
+.dial{display:flex;flex-direction:column;align-items:center;gap:4px}
+.riddle .arr{min-height:40px;width:52px;padding:0;border-radius:8px;background:#2a1a1c;color:#f6cf6b;font-size:16px}
+.dg{width:52px;height:56px;border-radius:8px;background:#fff8ef;color:#2a1a1c;display:grid;place-items:center;font:800 32px/1 "Baloo 2",sans-serif;box-shadow:inset 0 3px 6px rgba(0,0,0,.25)}
+.riddle .open{display:block;width:100%;margin-top:12px;background:#2a1a1c;color:#f6cf6b}
+.lock.shake{animation:shk .45s}@keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.lock.opened .lbody{background:linear-gradient(#8fd19e,#3a9d5d)}
 .sb{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;width:min(330px,100%);aspect-ratio:3/4;margin:4px auto 10px;background:rgba(0,0,0,.25);padding:3px;border-radius:10px}
 .sb .st{border:0;padding:0;border-radius:4px;background-size:calc(var(--n)*100%) calc(var(--n)*100%);cursor:pointer;min-height:0;transition:transform .1s}
 .sb .st:active{transform:scale(.96)}.sb .em{background:rgba(255,255,255,.06);border-radius:4px}
@@ -266,7 +279,7 @@ const Q=[
 ["📡 Morse-kód","Fejtsd meg a jeleket! (. = rövid, - = hosszú, a szóközök választják el a betűket)","-.- .- .-. .- -.-. ... --- -. -.--","Az első betű K, a második A. Hamarosan itt van.",["karacsony"]],
 ["🧩 Tologatós kirakó","Ezt a képet összekeverték! Tologasd vissza a darabokat a helyükre: koppints egy olyan darabra, ami az üres hely mellett van. Ha kell, megnézheted a mintát.","","Először rakd ki a felső sort, aztán a bal oszlopot. A maradék 2×2-es részt csak körbe kell forgatni, amíg a helyére nem kerül.",[],{slide:"kirako2.jpg",n:3}],
 ["📱 Régi telefonos SMS","Ahányszor nyomták a gombot, annyiadik betű: 2=ABC, 3=DEF, 4=GHI, 5=JKL, 6=MNO, 7=PQRS, 8=TUV, 9=WXYZ. Karácsonyi szó, ékezet nélkül:","333 33 66 999 666 333 2","33 = a 3-as gomb 2. betűje = E. Decemberben a nappaliban áll.",["fenyofa"]],
-["🪞 Tükör-ábécé","A↔Z, B↔Y, C↔X… Minden betű az ábécé másik végén lévő párjára cserélődött:","H A Z M P L","H a 8. betű elölről, tehát a 8. hátulról: S. Domcica ezen fordítva ült.",["szanko"]],
+["🔐 Szabaduló-lakat","A mai fejezetet egy négyjegyű kódzár védi. Mind a négy számjegyet egy-egy fejtörő rejti. Fejtsd meg őket, állítsd be a kódot, és nyisd ki a lakatot!","","Az első számjegy 5. A második feladatnál a szorzás és osztás előbb jön, mint az összeadás és kivonás.",[],{lock:"5464",clues:["Legfeljebb hány hétfő lehet egy hónapban?","Mennyi 6 − 6 : 2 + 1?","1, 4, 9, 16, 25, … Mi a sorban következő szám utolsó számjegye?","Ha a tegnapelőtt holnapja szerda volt, a hét hányadik napja van ma? (hétfő = 1)"]}],
 ["💻 Bináris kód","Minden ötjegyű csoport egy betű sorszáma kettes számrendszerben (A=1, B=2…):","01000 00001 10110 00001 10011","01000 = 8 = H. Milyen a táj decemberben?",["havas"]],
 ["🔲 Polybius-négyzet","5×5-ös tábla: ABCDE / FGHIK / LMNOP / QRSTU / VWXYZ (I és J egy mezőben). Első szám a sor, második az oszlop:","13 43 24 31 31 11 22","13 = 1. sor, 3. oszlop = C. A fa tetejére kerül.",["csillag"]],
 ["🔢 Számsor","Mi jön a sorban?","2 · 3 · 5 · 9 · 17 · 33 · ?","Minden szám az előző kétszerese, mínusz egy.",["65"]],
@@ -315,6 +328,14 @@ const toast=$("toast");let tt;
 const say=m=>{toast.textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),2600)};
 const sheet=$("sheet"),card=$("card");
 const dots=()=>Array.from({length:14},(_,i)=>`<i style="left:${(i*37)%100}%;top:${(i*53)%90}%"></i>`).join("");
+const lockGame=(el,cfg,onWin)=>{const L=cfg.lock.length,v=Array(L).fill(0);let tries=0,done=false;
+ el.innerHTML=`<ol class="clues">${cfg.clues.map((c,i)=>`<li><b>${i+1}. szám:</b> ${c}</li>`).join("")}</ol>
+ <div class="lock" id="lk"><div class="shackle"></div><div class="lbody"><div class="dials">${v.map((_,i)=>`<div class="dial"><button type="button" class="arr" data-i="${i}" data-s="1" aria-label="${i+1}. szám fel">▲</button><span class="dg" id="dg${i}">0</span><button type="button" class="arr" data-i="${i}" data-s="-1" aria-label="${i+1}. szám le">▼</button></div>`).join("")}</div>
+ <button type="button" class="open" id="lo">Nyitás 🔑</button></div></div><div class="msg" id="lm" role="status"></div>`;
+ el.querySelector(".dials").addEventListener("click",e=>{const b=e.target.closest(".arr");if(!b||done)return;const i=+b.dataset.i;v[i]=(v[i]+ +b.dataset.s+10)%10;$("dg"+i).textContent=v[i]});
+ $("lo").addEventListener("click",()=>{if(done)return;tries++;const lk=$("lk");
+  if(v.join("")===cfg.lock){done=true;lk.classList.add("opened");$("lm").textContent="Kattan… nyitva! 🔓";setTimeout(onWin,1500)}
+  else{lk.classList.remove("shake");void lk.offsetWidth;lk.classList.add("shake");$("lm").textContent=tries<3?"Zárva maradt. 🔒 Próbáld újra!":`Zárva maradt. 🔒 (${tries}. próbálkozás) Nézd át még egyszer a feladatokat!`}})};
 const slider=(el,src,n,onWin)=>{const N=n*n;let b=[...Array(N).keys()],moves=0,done=false;
  const nb=i=>{const r=Math.floor(i/n),c=i%n,o=[];if(r>0)o.push(i-n);if(r<n-1)o.push(i+n);if(c>0)o.push(i-1);if(c<n-1)o.push(i+1);return o};
  let e=N-1,prev=-1;for(let k=0;k<(location.hash==="#kirako-proba"?5:200);k++){const o=nb(e).filter(x=>x!==prev);const x=o[Math.floor(Math.random()*o.length)];[b[e],b[x]]=[b[x],b[e]];prev=e;e=x}
@@ -362,7 +383,7 @@ const open=d=>{const x=DAYS[d-1];
  h+=`</div>`;card.innerHTML=h;sheet.classList.add("on");sheet.scrollTop=0;$("x").focus();
  $("x").addEventListener("click",close);
  const win=()=>{if(!solved.includes(d)){solved.push(d);saveS()}const q2=Q[d-1];$("rd").innerHTML=`<b>${q2[0]}</b><p>${q2[1]}</p>`+(q2[2]?`<div class="code">${q2[2]}</div>`:"")+`<div class="msg">Megfejtve! 🎉 A mai betű:<span class="got">${SECRET[d-1]}</span></div>`};
- if($("wd")){$("rh").addEventListener("click",()=>{$("rm").textContent="Tipp: "+Q[d-1][3]});(Q[d-1][5].slide?slider($("wd"),Q[d-1][5].slide,Q[d-1][5].n,win):wordle($("wd"),Q[d-1][5],win,Q[d-1][6]))}
+ if($("wd")){$("rh").addEventListener("click",()=>{$("rm").textContent="Tipp: "+Q[d-1][3]});(Q[d-1][5].slide?slider($("wd"),Q[d-1][5].slide,Q[d-1][5].n,win):Q[d-1][5].lock?lockGame($("wd"),Q[d-1][5],win):wordle($("wd"),Q[d-1][5],win,Q[d-1][6]))}
  const rf=$("rf");if(rf){let miss=0;
   $("rh").addEventListener("click",()=>{$("rm").textContent="Tipp: "+Q[d-1][3]});
   rf.addEventListener("submit",e=>{e.preventDefault();const v=norm($("ri").value);if(!v)return;
