@@ -89,6 +89,12 @@ main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:18px 14px
 .riddle .key{flex:1 1 0;max-width:38px;min-height:46px;padding:0;border-radius:7px;background:#e9e2d4;color:#2a1a1c;font:800 15px Nunito,sans-serif}
 .riddle .key.wide{max-width:58px;flex-basis:48px}.riddle .key.g{background:#3a9d5d;color:#fff}.riddle .key.y{background:#d9a62e;color:#fff}.riddle .key.x{background:#4d5c56;color:#cfd8d3}
 .riddle .retry{display:block;margin:10px auto 0;max-width:none;padding:0 18px}
+.sim{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(300px,100%);aspect-ratio:1;margin:6px auto 4px}
+.riddle .sp{border:0;border-radius:18px;background:var(--c);opacity:.45;font-size:44px;cursor:pointer;transition:opacity .12s,transform .12s;box-shadow:inset 0 -6px 0 rgba(0,0,0,.2)}
+.riddle .sp.lit{opacity:1;transform:scale(1.04);box-shadow:0 0 24px 4px var(--c)}
+.slv{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:70px;height:70px;border-radius:50%;background:#174536;border:4px solid #fff8ef;display:grid;place-items:center;font:800 18px/1 "Baloo 2",sans-serif;color:#fff8ef;pointer-events:none}
+.sim.bad{animation:shk .45s}
+.riddle #sst{min-width:160px}.riddle #sst[hidden]{display:none}
 .mmh{display:grid;gap:6px;margin-bottom:10px}
 .mmrow{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border-radius:10px;padding:6px 10px;font-size:22px}
 .mmn{font:800 14px Nunito,sans-serif;color:#cfe3d8;width:24px}.mmg{letter-spacing:4px}.mmf{margin-left:auto;font-size:15px;letter-spacing:1px}
@@ -293,7 +299,7 @@ const Q=[
 ["📱 Régi telefonos SMS","Ahányszor nyomták a gombot, annyiadik betű: 2=ABC, 3=DEF, 4=GHI, 5=JKL, 6=MNO, 7=PQRS, 8=TUV, 9=WXYZ. Karácsonyi szó, ékezet nélkül:","333 33 66 999 666 333 2","33 = a 3-as gomb 2. betűje = E. Decemberben a nappaliban áll.",["fenyofa"]],
 ["🔐 Szabaduló-lakat","A mai fejezetet egy négyjegyű kódzár védi. Mind a négy számjegyet egy-egy fejtörő rejti. Fejtsd meg őket, állítsd be a kódot, és nyisd ki a lakatot!","","Az első számjegy 5. A második feladatnál a szorzás és osztás előbb jön, mint az összeadás és kivonás.",[],{lock:"5464",clues:["Legfeljebb hány hétfő lehet egy hónapban?","Mennyi 6 − 6 : 2 + 1?","1, 4, 9, 16, 25, … Mi a sorban következő szám utolsó számjegye?","Ha a tegnapelőtt holnapja szerda volt, a hét hányadik napja van ma? (hétfő = 1)"]}],
 ["🎯 Kódtörő","A Mikulás széfjét egy négyszínű titkos kód zárja (minden szín legfeljebb egyszer szerepel benne). Tippelj! Minden próba után megkapod: 🎯 hány szín van jó helyen, 🔁 hány szín van benne, de rossz helyen. Tíz próbád van.","","Kezdd négy különböző színnel, aztán cserélj egyszerre csak egyet-kettőt, és figyeld, hogyan változnak a jelek.",[],{mm:6,len:4,tries:10}],
-["🔲 Polybius-négyzet","5×5-ös tábla: ABCDE / FGHIK / LMNOP / QRSTU / VWXYZ (I és J egy mezőben). Első szám a sor, második az oszlop:","13 43 24 31 31 11 22","13 = 1. sor, 3. oszlop = C. A fa tetejére kerül.",["csillag"]],
+["💡 Karácsonyi Simon","Figyeld, milyen sorrendben villannak fel a díszek, aztán koppints rájuk ugyanabban a sorrendben! Minden körben eggyel hosszabb lesz a sor, és egyre gyorsabb. Ha eléred a 10. szintet, nyertél.","","Mondd ki magadban a színeket, ahogy villannak (piros, zöld, sárga…). Hangosan még jobban megy.",[],{simon:10}],
 ["🔢 Számsor","Mi jön a sorban?","2 · 3 · 5 · 9 · 17 · 33 · ?","Minden szám az előző kétszerese, mínusz egy.",["65"]],
 ["🐌 Fejtörő","Egy csiga egy 10 méter mély kút aljáról mászik felfelé. Nappal 3 métert halad, éjjel 2 métert visszacsúszik. Hányadik napon ér ki a kútból?","","Az utolsó napon már nem csúszik vissza, mert kiért.",["8","nyolc"]],
 ["🗝️ Vigenère-kód","A kulcsszó: ATHOS. Minden betűt told vissza annyival, ahányadik a kulcs alatta lévő betűje (A=0, B=1…). A kulcs ismétlődik:","M X N Z W P X A S K","M−A=M, X−T=E, N−H=G… Karácsony reggelén vár a fa alatt.",["meglepetes"]],
@@ -340,6 +346,20 @@ const toast=$("toast");let tt;
 const say=m=>{toast.textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),2600)};
 const sheet=$("sheet"),card=$("card");
 const dots=()=>Array.from({length:14},(_,i)=>`<i style="left:${(i*37)%100}%;top:${(i*53)%90}%"></i>`).join("");
+const simonGame=(el,goal,onWin)=>{const P=[["🎄","#2f8f4e",261.6],["🔴","#c8323f",329.6],["⭐","#e3b341",392],["❄️","#3a7bd5",523.3]];
+ let seq=[],pos=0,busy=true,ac=null;
+ el.innerHTML=`<div class="sim" id="sim">${P.map((p,i)=>`<button type="button" class="sp" data-i="${i}" style="--c:${p[1]}" aria-label="${p[0]}">${p[0]}</button>`).join("")}<div class="slv" id="slv">0/${goal}</div></div>
+ <button type="button" class="key wide retry" id="sst">Indítás ▶</button><div class="msg" id="smg" role="status"></div>`;
+ const btn=i=>el.querySelector(`.sp[data-i="${i}"]`);
+ const beep=i=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=P[i][2];o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.15,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.35);o.start();o.stop(ac.currentTime+.36)}catch(e){}};
+ const flash=(i,ms)=>{const b=btn(i);b.classList.add("lit");beep(i);setTimeout(()=>b.classList.remove("lit"),ms)};
+ const play=()=>{busy=true;pos=0;const sp=Math.max(320,650-seq.length*35);$("smg").textContent="Figyelj…";
+  seq.forEach((v,k)=>setTimeout(()=>flash(v,sp*.7),600+k*sp));setTimeout(()=>{busy=false;$("smg").textContent="Te jössz!"},600+seq.length*sp)};
+ const next=()=>{seq.push(Math.floor(Math.random()*4));$("slv").textContent=`${seq.length}/${goal}`;play()};
+ $("sst").addEventListener("click",()=>{seq=[];$("sst").hidden=true;next()});
+ $("sim").addEventListener("click",e=>{const b=e.target.closest(".sp");if(!b||busy)return;const i=+b.dataset.i;flash(i,220);
+  if(i!==seq[pos]){busy=true;$("smg").textContent=`Hoppá, ez nem az volt! A ${seq.length}. szintig jutottál.`;el.querySelector("#sim").classList.add("bad");setTimeout(()=>el.querySelector("#sim").classList.remove("bad"),500);const st=$("sst");st.textContent="Újra ▶";st.hidden=false;return}
+  pos++;if(pos===seq.length){busy=true;if(seq.length>=goal){$("smg").textContent="Hibátlan! Megvan mind a tíz szint! 🎉";setTimeout(onWin,1200)}else{$("smg").textContent="Ügyes! Jön a következő…";setTimeout(next,700)}}})};
 const mastermind=(el,cfg,onWin)=>{const C=["🔴","🟢","🔵","🟡","🟣","🟠"].slice(0,cfg.mm),L=cfg.len,T=cfg.tries;
  const pool=[...C.keys()];for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}const code=pool.slice(0,L);
  let cur=[],hist=[],done=false;
@@ -411,7 +431,7 @@ const open=d=>{const x=DAYS[d-1];
  h+=`</div>`;card.innerHTML=h;sheet.classList.add("on");sheet.scrollTop=0;$("x").focus();
  $("x").addEventListener("click",close);
  const win=()=>{if(!solved.includes(d)){solved.push(d);saveS()}const q2=Q[d-1];$("rd").innerHTML=`<b>${q2[0]}</b><p>${q2[1]}</p>`+(q2[2]?`<div class="code">${q2[2]}</div>`:"")+`<div class="msg">Megfejtve! 🎉 A mai betű:<span class="got">${SECRET[d-1]}</span></div>`};
- if($("wd")){$("rh").addEventListener("click",()=>{$("rm").textContent="Tipp: "+Q[d-1][3]});(Q[d-1][5].slide?slider($("wd"),Q[d-1][5].slide,Q[d-1][5].n,win):Q[d-1][5].lock?lockGame($("wd"),Q[d-1][5],win):Q[d-1][5].mm?mastermind($("wd"),Q[d-1][5],win):wordle($("wd"),Q[d-1][5],win,Q[d-1][6]))}
+ if($("wd")){$("rh").addEventListener("click",()=>{$("rm").textContent="Tipp: "+Q[d-1][3]});(Q[d-1][5].slide?slider($("wd"),Q[d-1][5].slide,Q[d-1][5].n,win):Q[d-1][5].lock?lockGame($("wd"),Q[d-1][5],win):Q[d-1][5].mm?mastermind($("wd"),Q[d-1][5],win):Q[d-1][5].simon?simonGame($("wd"),Q[d-1][5].simon,win):wordle($("wd"),Q[d-1][5],win,Q[d-1][6]))}
  const rf=$("rf");if(rf){let miss=0;
   $("rh").addEventListener("click",()=>{$("rm").textContent="Tipp: "+Q[d-1][3]});
   rf.addEventListener("submit",e=>{e.preventDefault();const v=norm($("ri").value);if(!v)return;
