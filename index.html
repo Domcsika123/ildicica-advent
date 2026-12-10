@@ -72,6 +72,7 @@ main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:18px 14px
 .letter{margin:18px 0 6px;padding:18px;border-radius:14px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.1);font-size:17px}
 .letter p{margin:0 0 10px}
 .song{display:inline-block;margin-top:8px;padding:10px 16px;border-radius:99px;background:var(--bg);color:var(--snow);text-decoration:none;font-weight:800}
+.note{margin:18px 0 4px;padding:16px;border-radius:14px;background:#fff3d6;border:3px solid #f6cf6b;font:700 18px/1.45 Nunito,sans-serif;color:#2a1a1c;text-align:center}.note b{display:block;font:800 20px/1.2 "Baloo 2",sans-serif;color:#a8322d;margin-bottom:4px}
 .riddle{margin:22px 0 4px;padding:16px;border-radius:14px;background:#174536;color:#fff8ef}
 .riddle b{display:block;font:800 19px/1.2 "Baloo 2",sans-serif;color:#f6cf6b;margin-bottom:6px}
 .riddle p{font-size:17px;margin:0 0 10px}
@@ -244,7 +245,7 @@ c:["Elmegyünk squasholni a héten! 🎾","","Beváltás: ezen a héten."]},
 "A csillogásról kiderült, hogy csak egy flitteres masni. Csalódás. A tervező viszont annyira hálás volt a sikerért, hogy meghívta őket fagyizni. Ildicica pisztáciát és csokit kért. Domcica nyolc gombócot, mert szerinte „Olaszországban ez kötelező”. A harmadiknál feladta. Fibi átvette a műszakot.",
 "Közben a tervező elmesélte, hogy van egy kis kutyája, Pepe, aki napok óta sántít, és már három állatorvos sem jött rá, mi baja.",
 "Ildicica letette a kanalat. „Hol van most Pepe?” Domcica ismerte ezt a hangot. Ez az a hang, amire mindenki feláll, és indul."],
-c:["1 db olasz randi","Pizza és fagyi, Domcica fizet, és ezúttal nem rendel nyolc gombócot."]},
+note:"Az angyalkák puttonyából kiesett egy ajándékdoboz a Mária utca 1‑nél."},
 {t:"Pepe mancsa",sc:["🐕","🩹","✨"],bg:["#c8e0a8","#f5fbec"],p:[
 "Pepe pici volt, bozontos, és nagyon szomorú. Ildicica leült mellé a földre, hagyta, hogy megszagolja a kezét, beszélt hozzá egy darabig, és csak utána nyúlt a mancsához.",
 "Az orvosok mindent megnéztek, egy helyet kivéve: a talppárnák közét. Ildicica oda is benézett. A bunda alá szorulva ott csillogott valami: a második iránytűdarab. Pepe valahol a városban lépett rá, és azóta hordta magával.",
@@ -498,6 +499,7 @@ const open=d=>{const x=DAYS[d-1];
  const qh=`<b>${q[0]}</b><p>${q[1]}</p>`+(q[2]?`<div class="code">${q[2]}</div>`:"");
  h+=`<div class="riddle" id="rd">${qh}`+(ok?`<div class="msg">Megfejtve! A mai betű:<span class="got">${SECRET[d-1]}</span></div>`:q[5]?`<div id="wd"></div><button class="hint" id="rh" type="button">Kérek egy tippet</button><div class="msg" id="rm" role="status"></div>`:(ok?`<div class="msg">Megfejtve! A mai betű:<span class="got">${SECRET[d-1]}</span></div>`:
  `<form id="rf"><input id="ri" autocomplete="off" placeholder="Írd ide a választ" aria-label="Válasz"><button>Megfejtem</button></form><button class="hint" id="rh" type="button">Kérek egy tippet</button><div class="msg" id="rm" role="status"></div>`))+`</div>`}
+ if(x.note)h+=`<div class="note"><b>📦 Psszt…</b>${x.note}</div>`;
  h+=`</div>`;card.innerHTML=h;sheet.classList.add("on");sheet.scrollTop=0;$("x").focus();
  $("x").addEventListener("click",close);
  const win=()=>{if(!solved.includes(d)){solved.push(d);saveS()}const q2=Q[d-1];$("rd").innerHTML=`<b>${q2[0]}</b><p>${q2[1]}</p>`+(q2[2]?`<div class="code">${q2[2]}</div>`:"")+`<div class="msg">Megfejtve! 🎉 A mai betű:<span class="got">${SECRET[d-1]}</span></div>`};
