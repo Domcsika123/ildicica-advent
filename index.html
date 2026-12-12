@@ -90,6 +90,12 @@ main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:18px 14px
 .riddle .key{flex:1 1 0;max-width:38px;min-height:46px;padding:0;border-radius:7px;background:#e9e2d4;color:#2a1a1c;font:800 15px Nunito,sans-serif}
 .riddle .key.wide{max-width:58px;flex-basis:48px}.riddle .key.g{background:#3a9d5d;color:#fff}.riddle .key.y{background:#d9a62e;color:#fff}.riddle .key.x{background:#4d5c56;color:#cfd8d3}
 .riddle .retry{display:block;margin:10px auto 0;max-width:none;padding:0 18px}
+.rb{position:relative;width:min(300px,100%);aspect-ratio:1;margin:8px auto 4px;background:#e8dcc8;border:5px solid #8a5a2b;border-radius:10px;background-image:linear-gradient(rgba(0,0,0,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.06) 1px,transparent 1px);background-size:calc(100%/6) calc(100%/6);touch-action:none}
+.rexit{position:absolute;right:-5px;top:calc(100%/6*2);height:calc(100%/6);width:5px;background:#e8dcc8;}
+.rexit{font-size:0}.rb::after{content:"➜";position:absolute;right:-26px;top:calc(100%/6*2.5);transform:translateY(-50%);color:#f6cf6b;font:800 22px/1 sans-serif}
+.rv{position:absolute;border-radius:9px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.2),0 2px 4px rgba(0,0,0,.2);display:grid;place-items:center;font-size:22px;cursor:grab;touch-action:none;user-select:none}
+.rv.tgt{box-shadow:inset 0 -5px 0 rgba(0,0,0,.25),0 0 0 3px #fff8ef}.rv.drag{z-index:5;cursor:grabbing;filter:brightness(1.08)}
+.riddle #rrs{max-width:none;flex:none;padding:0 14px}
 .qzbar{height:12px;border-radius:6px;background:rgba(255,255,255,.15);overflow:hidden;margin:4px 0 12px}.qzbar span{display:block;height:100%;width:100%;background:#f6cf6b;transition:width .1s linear}.qzbar span.low{background:#f28b82}
 .qzc{font-weight:800;color:#f6cf6b;font-size:14px}.riddle .qzq{font:800 19px/1.35 Nunito,sans-serif;margin:6px 0 12px}.qzintro{text-align:center}
 .qzo{display:grid;gap:8px}.riddle .key.wide.qa{max-width:none;width:100%;flex:none;min-height:50px;text-align:left;padding:0 14px;font-size:16px}
@@ -328,7 +334,7 @@ const Q=[
 ["🧩 Képrejtvény (nonogram)","Minden sor mellett és oszlop fölött számok állnak: megmutatják, hány befestett mező van egymás után abban a sorban vagy oszlopban, sorrendben. Például a „2 3” azt jelenti, hogy előbb 2 befestett mező jön, aztán legalább egy üres, aztán 3 befestett. Fesd be a helyes mezőket, és kirajzolódik egy kép! Az ✖ móddal megjelölheted, amelyik biztosan üres.","","Kezdd a 10-es oszloppal: az az egész oszlop. Utána nézd a nagy számokat (7, 6): egy 10 hosszú sorban a 7-esnek a középső 4 mezője biztosan be van festve.",[],{nono:["....XX....","....XX....","...XXXX...","..XX.XXX..","...XXXX...","..XXXXXX..",".XXX.XXXX.","XXXXXXX.XX","....XX....","...XXXX..."]}],
 ["🍨 Fagyitorony","Domcica nyolc gombócot rendelt, és a harmadiknál feladta. Te megcsinálod? A gombóc ide-oda jár a tölcsér fölött, koppints, és leejted. Ha nem a torony tetejére esik, lepottyan! Rakd egymásra mind a nyolcat. Minden gombóccal gyorsabb lesz.","","Ne a mozgó gombócot nézd, hanem a torony tetejét, és akkor koppints, amikor a gombóc pont fölé ér. Kicsit előbb, mint gondolnád, mert esés közben már nem mozdul.",[],{gelato:8}],
 ["⏱️ Villámkvíz","10 trükkös kérdés, 60 másodperc. Legalább 8 jó válasz kell! Minden próbálkozásnál más a kérdések sorrendje.","","A trükkös kérdéseknél mindig a meglepő válasz a jó. Ha kifut az idő, rögtön újrakezdheted.",[],{quiz:60}],
-["🔄 Kifordított Morse","Morse-kód, de valaki felcserélte a pontokat és a vonásokat:","..- .-.. - -.- . .-.. -.","Cserélj vissza minden jelet. Az ünnepi asztalon ég.",["gyertya"]],
+["🚐 Ki a kempingből!","Reggel indulnánk a raftingra, de a kempingben mindenki úgy parkolt, ahogy akart. Juttasd ki a piros kisbuszunkat a jobb oldali kijáraton! A járműveket ujjal húzhatod, de mindegyik csak előre-hátra csúszhat, oldalra nem.","","Először azt nézd meg, mi állja el a kisbusz útját, és visszafelé gondolkodj: annak a járműnek hová kellene mennie, és azt mi akadályozza? A hosszú lakóautók a legmakacsabbak.",[],{rush:[[2,1,2,1],[3,0,2,1],[0,0,2,1],[4,3,2,1],[1,0,3,1],[2,3,2,0],[0,3,2,0],[4,2,2,0],[0,4,3,0],[4,0,2,0],[4,5,2,0],[5,3,2,1]]}],
 ["📱 T9-írás","Régi telefon, prediktív írás: minden betűhöz csak EGYSZER nyomtak gombot (2=ABC, 3=DEF, 4=GHI, 5=JKL, 6=MNO, 7=PQRS, 8=TUV, 9=WXYZ). Karácsonyi szó, 6 betű:","2 6 4 9 2 5","2 = A/B/C, 6 = M/N/O… Szárnya van, és a fa tetején is lehet.",["angyal"]],
 ["🏏 Gyors fejszámolás","Egy ütő és egy labda együtt 1100 Ft. Az ütő 1000 Ft-tal drágább, mint a labda. Hány forint a labda?","","Nem 100! Ha a labda x, az ütő x + 1000.",["50"]],
 ["🔤 Betűsor","Mi jön a sorban?","H · K · Sz · Cs · P · Sz · ?","Gondolj a hét napjaira.",["v","vasarnap"]],
@@ -378,6 +384,29 @@ const QZ=[["Hány rénszarvas húzza a Mikulás szánját a klasszikus hagyomán
 ["A rénszarvasoknál kinek nő agancsa?",["Csak a hímeknek","Csak a nőstényeknek","Mindkettőnek","Egyiknek sem"],2],
 ["Milyen nyelven írták eredetileg a Csendes éj című dalt?",["Angol","Német","Latin","Olasz"],1],
 ["Körülbelül mennyi egy egészséges kutya normál testhőmérséklete?",["36,6 °C","37,2 °C","38,5 °C","40,5 °C"],2]];
+const rushGame=(el,init,onWin)=>{const N=6,ER=2,COL=["#c8323f","#3a7bd5","#e3b341","#2f8f4e","#8a5ac8","#e07a3a","#3aa7a3","#d65a8f","#6b7d3a","#4a5c9c","#b08a3a","#5a8fd6"];
+ let V,moves=0,done=false;
+ el.innerHTML=`<div class="rb" id="rb"><div class="rexit">KI ➜</div></div><div class="sbar lobar"><span id="rmv">Lépések: 0</span><button type="button" class="key wide" id="rrs">Újrakezdés ↺</button></div><div class="msg" id="rmg" role="status"></div>`;
+ const rb=$("rb");const cs=()=>rb.clientWidth/N;
+ const cells=(v)=>Array.from({length:v[2]},(_,i)=>v[3]?[v[0],v[1]+i]:[v[0]+i,v[1]]);
+ const occ=(skip)=>{const o=new Set();V.forEach((v,k)=>{if(k!==skip)cells(v).forEach(([r,c])=>o.add(r*N+c))});return o};
+ const place=(k)=>{const v=V[k],d=$("rv"+k),c=cs();if(!d)return;d.style.left=(v[1]*c+3)+"px";d.style.top=(v[0]*c+3)+"px";d.style.width=((v[3]?v[2]:1)*c-6)+"px";d.style.height=((v[3]?1:v[2])*c-6)+"px";d.style.transform=""};
+ const build=()=>{V=init.map(v=>v.slice());moves=0;done=false;rb.querySelectorAll(".rv").forEach(x=>x.remove());
+  V.forEach((v,k)=>{const d=document.createElement("div");d.className="rv"+(k===0?" tgt":"");d.id="rv"+k;d.style.background=COL[k%COL.length];if(k===0)d.textContent="🚐";else if(v[2]===3)d.textContent=v[3]?"🚛":"🚚";rb.appendChild(d);place(k)});
+  $("rmv").textContent="Lépések: 0";$("rmg").textContent=""};
+ let drag=null;
+ rb.addEventListener("pointerdown",e=>{const d=e.target.closest(".rv");if(!d||done)return;const k=+d.id.slice(2),v=V[k],o=occ(k);
+  let lo=0,hi=0;if(v[3]){for(let c=v[1]-1;c>=0&&!o.has(v[0]*N+c);c--)lo--;for(let c=v[1]+v[2];c<N&&!o.has(v[0]*N+c);c++)hi++;if(k===0&&v[1]+v[2]+hi===N)hi+=2}
+  else{for(let r=v[0]-1;r>=0&&!o.has(r*N+v[1]);r--)lo--;for(let r=v[0]+v[2];r<N&&!o.has(r*N+v[1]);r++)hi++}
+  drag={k,d,lo,hi,x:e.clientX,y:e.clientY,off:0};d.setPointerCapture(e.pointerId);d.classList.add("drag")});
+ rb.addEventListener("pointermove",e=>{if(!drag)return;const c=cs(),v=V[drag.k];let px=v[3]?e.clientX-drag.x:e.clientY-drag.y;px=Math.max(drag.lo*c,Math.min(drag.hi*c,px));drag.off=px;drag.d.style.transform=v[3]?`translateX(${px}px)`:`translateY(${px}px)`});
+ const up=()=>{if(!drag)return;const {k,d}=drag,v=V[k],step=Math.round(drag.off/cs());d.classList.remove("drag");drag=null;
+  if(k===0&&v[1]+step+v[2]>N){done=true;d.style.transition="transform .5s";d.style.transform=`translateX(${(N-v[1]+1)*cs()}px)`;moves++;$("rmv").textContent="Lépések: "+moves;$("rmg").textContent=`Kint vagyunk! ${moves} lépésből. Irány a rafting! 🛶`;setTimeout(onWin,1300);return}
+  if(step){if(v[3])v[1]+=step;else v[0]+=step;moves++;$("rmv").textContent="Lépések: "+moves}
+  place(k);if(k===0&&v[1]+v[2]===N){done=true;$("rmg").textContent=`Kint vagyunk! ${moves} lépésből. Irány a rafting! 🛶`;setTimeout(onWin,1300)}};
+ rb.addEventListener("pointerup",up);rb.addEventListener("pointercancel",up);
+ $("rrs").addEventListener("click",()=>{if(!done)build()});
+ new ResizeObserver(()=>{if(V)V.forEach((_,k)=>place(k))}).observe(rb);build()};
 const quizGame=(el,secs,onWin)=>{let order,qi,score,t0,timer,done=false;
  el.innerHTML=`<div class="qzbar"><span id="qzt"></span></div><div id="qzb"><p class="qzintro">Készen állsz? 60 másodperc indul a gombra.</p></div><button type="button" class="key wide retry" id="qzs">Indítás ⏱️</button><div class="msg" id="qzm" role="status"></div>`;
  const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -557,7 +586,7 @@ const open=d=>{const x=DAYS[d-1];
  h+=`</div>`;card.innerHTML=h;sheet.classList.add("on");sheet.scrollTop=0;$("x").focus();
  $("x").addEventListener("click",close);
  const win=()=>{if(!solved.includes(d)){solved.push(d);saveS()}const q2=Q[d-1];$("rd").innerHTML=`<b>${q2[0]}</b><p>${q2[1]}</p>`+(q2[2]?`<div class="code">${q2[2]}</div>`:"")+`<div class="msg">Megfejtve! 🎉 A mai betű:<span class="got">${SECRET[d-1]}</span></div>`};
- if($("wd")){$("rh").addEventListener("click",()=>{$("rm").textContent="Tipp: "+Q[d-1][3]});(Q[d-1][5].slide?slider($("wd"),Q[d-1][5].slide,Q[d-1][5].n,win):Q[d-1][5].lock?lockGame($("wd"),Q[d-1][5],win):Q[d-1][5].mm?mastermind($("wd"),Q[d-1][5],win):Q[d-1][5].simon?simonGame($("wd"),Q[d-1][5].simon,win):Q[d-1][5].kart?kartGame($("wd"),Q[d-1][5].kart,win):Q[d-1][5].lights?lightsGame($("wd"),Q[d-1][5].lights,win):Q[d-1][5].nono?nonoGame($("wd"),Q[d-1][5].nono,win):Q[d-1][5].gelato?gelatoGame($("wd"),Q[d-1][5].gelato,win):Q[d-1][5].quiz?quizGame($("wd"),Q[d-1][5].quiz,win):wordle($("wd"),Q[d-1][5],win,Q[d-1][6]))}
+ if($("wd")){$("rh").addEventListener("click",()=>{$("rm").textContent="Tipp: "+Q[d-1][3]});(Q[d-1][5].slide?slider($("wd"),Q[d-1][5].slide,Q[d-1][5].n,win):Q[d-1][5].lock?lockGame($("wd"),Q[d-1][5],win):Q[d-1][5].mm?mastermind($("wd"),Q[d-1][5],win):Q[d-1][5].simon?simonGame($("wd"),Q[d-1][5].simon,win):Q[d-1][5].kart?kartGame($("wd"),Q[d-1][5].kart,win):Q[d-1][5].lights?lightsGame($("wd"),Q[d-1][5].lights,win):Q[d-1][5].nono?nonoGame($("wd"),Q[d-1][5].nono,win):Q[d-1][5].gelato?gelatoGame($("wd"),Q[d-1][5].gelato,win):Q[d-1][5].quiz?quizGame($("wd"),Q[d-1][5].quiz,win):Q[d-1][5].rush?rushGame($("wd"),Q[d-1][5].rush,win):wordle($("wd"),Q[d-1][5],win,Q[d-1][6]))}
  const rf=$("rf");if(rf){let miss=0;
   $("rh").addEventListener("click",()=>{$("rm").textContent="Tipp: "+Q[d-1][3]});
   rf.addEventListener("submit",e=>{e.preventDefault();const v=norm($("ri").value);if(!v)return;
