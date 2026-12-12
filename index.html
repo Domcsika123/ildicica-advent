@@ -90,6 +90,10 @@ main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:18px 14px
 .riddle .key{flex:1 1 0;max-width:38px;min-height:46px;padding:0;border-radius:7px;background:#e9e2d4;color:#2a1a1c;font:800 15px Nunito,sans-serif}
 .riddle .key.wide{max-width:58px;flex-basis:48px}.riddle .key.g{background:#3a9d5d;color:#fff}.riddle .key.y{background:#d9a62e;color:#fff}.riddle .key.x{background:#4d5c56;color:#cfd8d3}
 .riddle .retry{display:block;margin:10px auto 0;max-width:none;padding:0 18px}
+.qzbar{height:12px;border-radius:6px;background:rgba(255,255,255,.15);overflow:hidden;margin:4px 0 12px}.qzbar span{display:block;height:100%;width:100%;background:#f6cf6b;transition:width .1s linear}.qzbar span.low{background:#f28b82}
+.qzc{font-weight:800;color:#f6cf6b;font-size:14px}.riddle .qzq{font:800 19px/1.35 Nunito,sans-serif;margin:6px 0 12px}.qzintro{text-align:center}
+.qzo{display:grid;gap:8px}.riddle .key.wide.qa{max-width:none;width:100%;flex:none;min-height:50px;text-align:left;padding:0 14px;font-size:16px}
+.riddle .key.qa.g{background:#3a9d5d;color:#fff}.riddle .key.qa.x{background:#c8323f;color:#fff}.riddle #qzs{min-width:160px}.riddle #qzs[hidden]{display:none}
 .ng{display:grid;grid-template-columns:auto repeat(var(--n),minmax(0,1fr));width:min(320px,100%);margin:6px auto 4px;background:#fff8ef;border-radius:10px;padding:6px;color:#2a1a1c}
 .ncc{font:800 11px/1.15 Nunito,sans-serif;text-align:center;align-self:end;padding-bottom:3px}.nrc{font:800 11px/1 Nunito,sans-serif;white-space:nowrap;align-self:center;text-align:right;padding-right:5px}
 .riddle .nb{aspect-ratio:1;min-height:0;padding:0;border-radius:0;border:1px solid #c9bfb0;background:#fff;cursor:pointer}
@@ -323,7 +327,7 @@ const Q=[
 ["💡 Kapcsold fel a fényeket!","A Dóm téren elromlott a karácsonyi égősor. Kapcsold fel mind a 25 égőt! A csavar: ha egy égőre koppintasz, az és a közvetlen szomszédjai (fent, lent, balra, jobbra) is átkapcsolnak.","","Haladj sorról sorra felülről lefelé: ha egy égő nem világít, koppints a közvetlenül alatta lévőre. Így az utolsó sor kivételével minden kigyullad. Az utolsó sor mintájából aztán kitalálhatod, az első sorban melyikekkel kell kezdeni.",[],{lights:5}],
 ["🧩 Képrejtvény (nonogram)","Minden sor mellett és oszlop fölött számok állnak: megmutatják, hány befestett mező van egymás után abban a sorban vagy oszlopban, sorrendben. Például a „2 3” azt jelenti, hogy előbb 2 befestett mező jön, aztán legalább egy üres, aztán 3 befestett. Fesd be a helyes mezőket, és kirajzolódik egy kép! Az ✖ móddal megjelölheted, amelyik biztosan üres.","","Kezdd a 10-es oszloppal: az az egész oszlop. Utána nézd a nagy számokat (7, 6): egy 10 hosszú sorban a 7-esnek a középső 4 mezője biztosan be van festve.",[],{nono:["....XX....","....XX....","...XXXX...","..XX.XXX..","...XXXX...","..XXXXXX..",".XXX.XXXX.","XXXXXXX.XX","....XX....","...XXXX..."]}],
 ["🍨 Fagyitorony","Domcica nyolc gombócot rendelt, és a harmadiknál feladta. Te megcsinálod? A gombóc ide-oda jár a tölcsér fölött, koppints, és leejted. Ha nem a torony tetejére esik, lepottyan! Rakd egymásra mind a nyolcat. Minden gombóccal gyorsabb lesz.","","Ne a mozgó gombócot nézd, hanem a torony tetejét, és akkor koppints, amikor a gombóc pont fölé ér. Kicsit előbb, mint gondolnád, mert esés közben már nem mozdul.",[],{gelato:8}],
-["🧩 Anagramma","11 kevert betű, karácsonyi finomság:","É S E C Á S L M A Z K","Mézből készül, cukormázzal díszítik.",["mezeskalacs"]],
+["⏱️ Villámkvíz","10 trükkös kérdés, 60 másodperc. Legalább 8 jó válasz kell! Minden próbálkozásnál más a kérdések sorrendje.","","A trükkös kérdéseknél mindig a meglepő válasz a jó. Ha kifut az idő, rögtön újrakezdheted.",[],{quiz:60}],
 ["🔄 Kifordított Morse","Morse-kód, de valaki felcserélte a pontokat és a vonásokat:","..- .-.. - -.- . .-.. -.","Cserélj vissza minden jelet. Az ünnepi asztalon ég.",["gyertya"]],
 ["📱 T9-írás","Régi telefon, prediktív írás: minden betűhöz csak EGYSZER nyomtak gombot (2=ABC, 3=DEF, 4=GHI, 5=JKL, 6=MNO, 7=PQRS, 8=TUV, 9=WXYZ). Karácsonyi szó, 6 betű:","2 6 4 9 2 5","2 = A/B/C, 6 = M/N/O… Szárnya van, és a fa tetején is lehet.",["angyal"]],
 ["🏏 Gyors fejszámolás","Egy ütő és egy labda együtt 1100 Ft. Az ütő 1000 Ft-tal drágább, mint a labda. Hány forint a labda?","","Nem 100! Ha a labda x, az ütő x + 1000.",["50"]],
@@ -364,6 +368,28 @@ const toast=$("toast");let tt;
 const say=m=>{toast.textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),2600)};
 const sheet=$("sheet"),card=$("card");
 const dots=()=>Array.from({length:14},(_,i)=>`<i style="left:${(i*37)%100}%;top:${(i*53)%90}%"></i>`).join("");
+const QZ=[["Hány rénszarvas húzza a Mikulás szánját a klasszikus hagyomány szerint (Rudolf nélkül)?",["6","8","9","12"],1],
+["Melyik állat NEM kérődző?",["Tehén","Kecske","Ló","Zsiráf"],2],
+["Hány részből áll a tehén gyomra?",["1","2","3","4"],3],
+["Milyen színű a jegesmedve bőre a bundája alatt?",["Fehér","Rózsaszín","Fekete","Szürke"],2],
+["A Szilveszter név a latin „silva” szóból ered. Mit jelent?",["Erdő","Tűz","Ünnep","Hó"],0],
+["Melyik a Naprendszer legforróbb bolygója?",["Merkúr","Vénusz","Mars","Jupiter"],1],
+["Hány szíve van egy polipnak?",["1","2","3","8"],2],
+["A rénszarvasoknál kinek nő agancsa?",["Csak a hímeknek","Csak a nőstényeknek","Mindkettőnek","Egyiknek sem"],2],
+["Milyen nyelven írták eredetileg a Csendes éj című dalt?",["Angol","Német","Latin","Olasz"],1],
+["Körülbelül mennyi egy egészséges kutya normál testhőmérséklete?",["36,6 °C","37,2 °C","38,5 °C","40,5 °C"],2]];
+const quizGame=(el,secs,onWin)=>{let order,qi,score,t0,timer,done=false;
+ el.innerHTML=`<div class="qzbar"><span id="qzt"></span></div><div id="qzb"><p class="qzintro">Készen állsz? 60 másodperc indul a gombra.</p></div><button type="button" class="key wide retry" id="qzs">Indítás ⏱️</button><div class="msg" id="qzm" role="status"></div>`;
+ const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ const show=()=>{const q=QZ[order[qi]],ops=sh([0,1,2,3]);$("qzb").innerHTML=`<div class="qzc">${qi+1}/10 · ✅ ${score}</div><p class="qzq">${q[0]}</p><div class="qzo">${ops.map(k=>`<button type="button" class="key wide qa" data-k="${k}">${q[1][k]}</button>`).join("")}</div>`};
+ const finish=why=>{clearInterval(timer);done=true;const ok=score>=8;
+  $("qzb").innerHTML=`<p class="qzq">${why} ${score}/10 jó válasz.</p>`;
+  if(ok){$("qzm").textContent="Villámgyors és okos! 🎉";setTimeout(onWin,1200)}else{$("qzm").textContent="Ez most nem lett meg (legalább 8 kell). Próbáld újra!";const b=$("qzs");b.textContent="Újra ⏱️";b.hidden=false}};
+ $("qzs").addEventListener("click",()=>{order=sh([...QZ.keys()]);qi=0;score=0;done=false;$("qzs").hidden=true;$("qzm").textContent="";t0=performance.now();show();
+  timer=setInterval(()=>{const left=Math.max(0,secs-(performance.now()-t0)/1000);$("qzt").style.width=(left/secs*100)+"%";$("qzt").classList.toggle("low",left<15);if(left<=0)finish("Lejárt az idő!")},100)});
+ $("qzb").addEventListener("click",e=>{const b=e.target.closest(".qa");if(!b||done||b.disabled)return;const q=QZ[order[qi]],k=+b.dataset.k;
+  $("qzb").querySelectorAll(".qa").forEach(x=>{x.disabled=true;if(+x.dataset.k===q[2])x.classList.add("g")});if(k===q[2])score++;else b.classList.add("x");
+  setTimeout(()=>{if(done)return;qi++;if(qi>=10)finish("Kész!");else show()},650)})};
 const gelatoGame=(el,goal,onWin)=>{const FL=["#f7a8c0","#fbe7a1","#a7e0b0","#7a4a2e","#c9a7e8","#ffd08a","#fff3e0","#f28b82"],PR=location.hash==="#fagyi-proba";
  el.innerHTML=`<div class="kwrap"><canvas id="gc" aria-label="Fagyitorony"></canvas></div><div class="sbar lobar"><span id="gn">Gombócok: 0/${goal}</span></div><button type="button" class="key wide retry" id="gs">Rajt! 🍦</button><div class="msg" id="gm" role="status"></div>`;
  const cv=$("gc"),cx=cv.getContext("2d"),dpr=window.devicePixelRatio||1;let W=300,H=400;
@@ -531,7 +557,7 @@ const open=d=>{const x=DAYS[d-1];
  h+=`</div>`;card.innerHTML=h;sheet.classList.add("on");sheet.scrollTop=0;$("x").focus();
  $("x").addEventListener("click",close);
  const win=()=>{if(!solved.includes(d)){solved.push(d);saveS()}const q2=Q[d-1];$("rd").innerHTML=`<b>${q2[0]}</b><p>${q2[1]}</p>`+(q2[2]?`<div class="code">${q2[2]}</div>`:"")+`<div class="msg">Megfejtve! 🎉 A mai betű:<span class="got">${SECRET[d-1]}</span></div>`};
- if($("wd")){$("rh").addEventListener("click",()=>{$("rm").textContent="Tipp: "+Q[d-1][3]});(Q[d-1][5].slide?slider($("wd"),Q[d-1][5].slide,Q[d-1][5].n,win):Q[d-1][5].lock?lockGame($("wd"),Q[d-1][5],win):Q[d-1][5].mm?mastermind($("wd"),Q[d-1][5],win):Q[d-1][5].simon?simonGame($("wd"),Q[d-1][5].simon,win):Q[d-1][5].kart?kartGame($("wd"),Q[d-1][5].kart,win):Q[d-1][5].lights?lightsGame($("wd"),Q[d-1][5].lights,win):Q[d-1][5].nono?nonoGame($("wd"),Q[d-1][5].nono,win):Q[d-1][5].gelato?gelatoGame($("wd"),Q[d-1][5].gelato,win):wordle($("wd"),Q[d-1][5],win,Q[d-1][6]))}
+ if($("wd")){$("rh").addEventListener("click",()=>{$("rm").textContent="Tipp: "+Q[d-1][3]});(Q[d-1][5].slide?slider($("wd"),Q[d-1][5].slide,Q[d-1][5].n,win):Q[d-1][5].lock?lockGame($("wd"),Q[d-1][5],win):Q[d-1][5].mm?mastermind($("wd"),Q[d-1][5],win):Q[d-1][5].simon?simonGame($("wd"),Q[d-1][5].simon,win):Q[d-1][5].kart?kartGame($("wd"),Q[d-1][5].kart,win):Q[d-1][5].lights?lightsGame($("wd"),Q[d-1][5].lights,win):Q[d-1][5].nono?nonoGame($("wd"),Q[d-1][5].nono,win):Q[d-1][5].gelato?gelatoGame($("wd"),Q[d-1][5].gelato,win):Q[d-1][5].quiz?quizGame($("wd"),Q[d-1][5].quiz,win):wordle($("wd"),Q[d-1][5],win,Q[d-1][6]))}
  const rf=$("rf");if(rf){let miss=0;
   $("rh").addEventListener("click",()=>{$("rm").textContent="Tipp: "+Q[d-1][3]});
   rf.addEventListener("submit",e=>{e.preventDefault();const v=norm($("ri").value);if(!v)return;
