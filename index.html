@@ -71,7 +71,8 @@ main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:18px 14px
 .coupon small{display:block;color:#7a5a60;font-size:13px;margin-top:6px}
 .letter{margin:18px 0 6px;padding:18px;border-radius:14px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.1);font-size:17px}
 .letter p{margin:0 0 10px}
-.song{display:inline-block;margin-top:8px;padding:10px 16px;border-radius:99px;background:var(--bg);color:var(--snow);text-decoration:none;font-weight:800}
+.songbox{margin-top:8px}.songbox iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.song{display:inline-block;border:0;cursor:pointer;font:inherit;margin-top:8px;padding:10px 16px;border-radius:99px;background:var(--bg);color:var(--snow);text-decoration:none;font-weight:800}
 .note{margin:18px 0 4px;padding:16px;border-radius:14px;background:#fff3d6;border:3px solid #f6cf6b;font:700 18px/1.45 Nunito,sans-serif;color:#2a1a1c;text-align:center}.note b{display:block;font:800 20px/1.2 "Baloo 2",sans-serif;color:#a8322d;margin-bottom:4px}
 .riddle{margin:22px 0 4px;padding:16px;border-radius:14px;background:#174536;color:#fff8ef}
 .riddle b{display:block;font:800 19px/1.2 "Baloo 2",sans-serif;color:#f6cf6b;margin-bottom:6px}
@@ -90,6 +91,10 @@ main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:18px 14px
 .riddle .key{flex:1 1 0;max-width:38px;min-height:46px;padding:0;border-radius:7px;background:#e9e2d4;color:#2a1a1c;font:800 15px Nunito,sans-serif}
 .riddle .key.wide{max-width:58px;flex-basis:48px}.riddle .key.g{background:#3a9d5d;color:#fff}.riddle .key.y{background:#d9a62e;color:#fff}.riddle .key.x{background:#4d5c56;color:#cfd8d3}
 .riddle .retry{display:block;margin:10px auto 0;max-width:none;padding:0 18px}
+.stw{width:min(310px,100%);margin:6px auto 4px;border-radius:14px;background:radial-gradient(circle at 50% 30%,#1d2b52,#0b1026);padding:8px}
+#stv{display:block;width:100%;height:auto;touch-action:manipulation}#stv .sl{stroke:rgba(255,255,255,.28);stroke-width:1.4;stroke-dasharray:2 2}#stv .su{stroke:#f6cf6b;stroke-width:2.2;stroke-linecap:round;filter:drop-shadow(0 0 2px #f6cf6b)}
+#stv .hit{fill:transparent;cursor:pointer}#stv .star{fill:#cfd8ff;pointer-events:none}#stv .vis .star{fill:#f6cf6b}#stv .cur .star{fill:#fff;filter:drop-shadow(0 0 3px #fff)}
+#stv.bad{animation:shk .45s}#stv.won .su{stroke:#fff}.riddle #stu,.riddle #str{max-width:none;flex:none;padding:0 12px;min-height:40px}
 .rb{position:relative;width:min(300px,100%);aspect-ratio:1;margin:8px auto 4px;background:#e8dcc8;border:5px solid #8a5a2b;border-radius:10px;background-image:linear-gradient(rgba(0,0,0,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.06) 1px,transparent 1px);background-size:calc(100%/6) calc(100%/6);touch-action:none}
 .rexit{position:absolute;right:-5px;top:calc(100%/6*2);height:calc(100%/6);width:5px;background:#e8dcc8;}
 .rexit{font-size:0}.rb::after{content:"➜";position:absolute;right:-26px;top:calc(100%/6*2.5);transform:translateY(-50%);color:#f6cf6b;font:800 22px/1 sans-serif}
@@ -265,11 +270,11 @@ note:"Az angyalkák puttonyából kiesett egy ajándékdoboz a Mária utca 1‑n
 "A harmadik darab egy szlovén folyópartra vezetett, ahol a víz olyan kék volt, mintha valaki utólag átszínezte volna. A szállás: sátor. Domcica kijelentette, hogy a sátorállítás „férfimunka”, Ildicica nyugodtan üljön le.",
 "Negyven perccel később a sátor fejjel lefelé állt, az egyik rúd egy fán lógott, Domcica pedig valahogy belülről zárta magát a sátorba. Ildicica öt perc alatt szétszedte és tökéletesen felállította az egészet.",
 "Domcica kimászott, végignézett rajta, és azt mondta: „Na látod. Előkészítettem neked.” Ildicica nem mondott semmit, csak mosolygott. Fibi rögtön elfoglalta a hálózsák legmelegebb sarkát, Athos pedig a bejárat mellett állt őrt."]},
-{t:"Éjszakai zajok",sc:["🌌","⭐","🥨"],bg:["#3c4f8a","#8fa3d6"],p:[
+{t:"Éjszakai zajok",sc:["🌌","⭐","🥨"],bg:["#3c4f8a","#8fa3d6"],art:`<img src="nap14.jpg" alt="Csillagos éjszaka a sátor előtt: Ildicica Domcica vállára hajtja a fejét, Athos a csokismazsis zacskóban, Fibi alszik">`,p:[
 "Éjjel valami zörgött a sátor előtt. Ropogás. Csámcsogás. Nehéz szuszogás. Domcica megmerevedett. „Ildi. Ez egy medve. Biztos. Mondd meg Fibinek, hogy szerettem.”",
 "Ildicica felkapcsolta a fejlámpát és kinézett. Athos állt ott, a feje Domcica csokismazsis zacskójában, és élete legjobb éjszakáját élte. „A medvéd megette a vacsorádat” – közölte Ildicica.",
 "Aludni már nem tudtak, ezért kiültek a sátor elé. Annyi csillag volt az égen, amennyit a városban sosem látni. Domcica halkan dúdolni kezdte a dalukat, Ildicica a vállára hajtotta a fejét, és sokáig senki nem mondott semmit. Még Athos is abbahagyta a rágcsálást."],
-song:["Hallgasd meg most ezt 🎶","https://www.youtube.com/results?search_query=Hey+There+Delilah+Plain+White+T%27s"]},
+song:["Hey There Delilah 🎶","yt:h_m-BjrxmgI"]},
 {t:"Rafting!",sc:["🛶","🌊","🦫"],bg:["#7fc4d8","#e6f6fb"],p:[
 "Reggel jött a rafting. Alig tettek meg pár száz métert, amikor egy hód úszott el mellettük, a szájában valami csillogóval, és már el is tűnt egy kanyarban. „Utána!” – mondta Ildicica, és ebben nem volt kérdőjel.",
 "Ildicica erős, egyenletes tempóban evezett. Domcica lelkesen, csak sajnos néha a másik irányba. Az első zúgónál a csónak megbillent, és Domcica egy meglepően elegáns hátraszaltóval a vízbe repült.",
@@ -335,7 +340,7 @@ const Q=[
 ["🍨 Fagyitorony","Domcica nyolc gombócot rendelt, és a harmadiknál feladta. Te megcsinálod? A gombóc ide-oda jár a tölcsér fölött, koppints, és leejted. Ha nem a torony tetejére esik, lepottyan! Rakd egymásra mind a nyolcat. Minden gombóccal gyorsabb lesz.","","Ne a mozgó gombócot nézd, hanem a torony tetejét, és akkor koppints, amikor a gombóc pont fölé ér. Kicsit előbb, mint gondolnád, mert esés közben már nem mozdul.",[],{gelato:8}],
 ["⏱️ Villámkvíz","10 trükkös kérdés, 60 másodperc. Legalább 8 jó válasz kell! Minden próbálkozásnál más a kérdések sorrendje.","","A trükkös kérdéseknél mindig a meglepő válasz a jó. Ha kifut az idő, rögtön újrakezdheted.",[],{quiz:60}],
 ["🚐 Ki a kempingből!","Reggel indulnánk a raftingra, de a kempingben mindenki úgy parkolt, ahogy akart. Juttasd ki a piros kisbuszunkat a jobb oldali kijáraton! A járműveket ujjal húzhatod, de mindegyik csak előre-hátra csúszhat, oldalra nem.","","Először azt nézd meg, mi állja el a kisbusz útját, és visszafelé gondolkodj: annak a járműnek hová kellene mennie, és azt mi akadályozza? A hosszú lakóautók a legmakacsabbak.",[],{rush:[[2,1,2,1],[3,0,2,1],[0,0,2,1],[4,3,2,1],[1,0,3,1],[2,3,2,0],[0,3,2,0],[4,2,2,0],[0,4,3,0],[4,0,2,0],[4,5,2,0],[5,3,2,1]]}],
-["📱 T9-írás","Régi telefon, prediktív írás: minden betűhöz csak EGYSZER nyomtak gombot (2=ABC, 3=DEF, 4=GHI, 5=JKL, 6=MNO, 7=PQRS, 8=TUV, 9=WXYZ). Karácsonyi szó, 6 betű:","2 6 4 9 2 5","2 = A/B/C, 6 = M/N/O… Szárnya van, és a fa tetején is lehet.",["angyal"]],
+["✨ Csillagkép egy vonallal","Kirajzolódott egy csillagkép a sátor fölött. Rajzold meg egyetlen vonallal! Koppints egy csillagra, aztán sorban a következőkre. Minden vonalat pontosan egyszer kell bejárnod, kétszer egyiken sem mehetsz végig, és a ceruzát nem emelheted fel. Ha elakadsz, a ↶ gombbal visszaléphetsz.","","Nem mindegy, honnan indulsz! Számold meg, hány vonal fut be egy-egy csillagba: ahol páratlan sok, onnan kell indulnod, és a másik ilyen csillagnál fogsz végezni.",[],{stroke:{P:[[50,8],[20,40],[80,40],[5,88],[35,88],[65,88],[95,88],[50,58]],E:[[0,1],[0,2],[0,7],[1,7],[2,7],[1,3],[1,4],[2,5],[2,6],[3,4],[5,6],[4,7],[5,7],[4,5]]}}],
 ["🏏 Gyors fejszámolás","Egy ütő és egy labda együtt 1100 Ft. Az ütő 1000 Ft-tal drágább, mint a labda. Hány forint a labda?","","Nem 100! Ha a labda x, az ütő x + 1000.",["50"]],
 ["🔤 Betűsor","Mi jön a sorban?","H · K · Sz · Cs · P · Sz · ?","Gondolj a hét napjaira.",["v","vasarnap"]],
 ["🔤 Betűsor","Mi jön a sorban?","J · F · M · Á · M · J · J · A · Sz · O · N · ?","Egy évben ennyi van. Most épp ebben vagyunk.",["d","december"]],
@@ -384,6 +389,21 @@ const QZ=[["Hány rénszarvas húzza a Mikulás szánját a klasszikus hagyomán
 ["A rénszarvasoknál kinek nő agancsa?",["Csak a hímeknek","Csak a nőstényeknek","Mindkettőnek","Egyiknek sem"],2],
 ["Milyen nyelven írták eredetileg a Csendes éj című dalt?",["Angol","Német","Latin","Olasz"],1],
 ["Körülbelül mennyi egy egészséges kutya normál testhőmérséklete?",["36,6 °C","37,2 °C","38,5 °C","40,5 °C"],2]];
+const strokeGame=(el,G,onWin)=>{const P=G.P,E=G.E,key=(a,b)=>a<b?a+"-"+b:b+"-"+a;let path=[],used=new Set(),done=false;
+ el.innerHTML=`<div class="stw"><svg id="stv" viewBox="-6 -6 112 106" role="img" aria-label="Csillagkép"></svg></div><div class="sbar lobar"><span id="stc"></span><span><button type="button" class="key wide" id="stu">↶</button> <button type="button" class="key wide" id="str">Újra</button></span></div><div class="msg" id="stm" role="status"></div>`;
+ const draw=()=>{const cur=path[path.length-1];$("stv").innerHTML=E.map(([a,b])=>{const u=used.has(key(a,b));return `<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" class="${u?"su":"sl"}"/>`}).join("")+
+  P.map(([x,y],i)=>`<g class="sn${i===cur?" cur":""}${path.includes(i)?" vis":""}" data-i="${i}"><circle cx="${x}" cy="${y}" r="7.5" class="hit"/><path d="M${x} ${y-5}l1.5 3.4 3.6.4-2.7 2.4.8 3.6-3.2-1.9-3.2 1.9.8-3.6-2.7-2.4 3.6-.4z" class="star"/></g>`).join("");
+  $("stc").textContent=`Vonalak: ${used.size}/${E.length}`};
+ const fail=m=>{$("stm").textContent=m;$("stv").classList.remove("bad");void $("stv").offsetWidth;$("stv").classList.add("bad")};
+ $("stv").addEventListener("click",e=>{const g=e.target.closest(".sn");if(!g||done)return;const i=+g.dataset.i;$("stm").textContent="";
+  if(!path.length){path=[i];draw();return}const c=path[path.length-1];if(i===c)return;
+  if(!E.some(([a,b])=>key(a,b)===key(c,i)))return fail("Ezt a két csillagot nem köti össze vonal.");
+  if(used.has(key(c,i)))return fail("Ezen a vonalon már végigmentél!");
+  used.add(key(c,i));path.push(i);draw();
+  if(used.size===E.length){done=true;$("stv").classList.add("won");$("stm").textContent="Egyetlen vonallal megrajzoltad! ✨";setTimeout(onWin,1400);return}
+  if(!E.some(([a,b])=>(a===i||b===i)&&!used.has(key(a,b))))fail("Elakadtál: ebből a csillagból már nem vezet tovább szabad vonal. Lépj vissza ↶, vagy kezdd újra!")});
+ $("stu").addEventListener("click",()=>{if(done||!path.length)return;if(path.length>1){const b=path.pop(),a=path[path.length-1];used.delete(key(a,b))}else path=[];$("stm").textContent="";draw()});
+ $("str").addEventListener("click",()=>{if(done)return;path=[];used.clear();$("stm").textContent="";draw()});draw()};
 const rushGame=(el,init,onWin)=>{const N=6,ER=2,COL=["#c8323f","#3a7bd5","#e3b341","#2f8f4e","#8a5ac8","#e07a3a","#3aa7a3","#d65a8f","#6b7d3a","#4a5c9c","#b08a3a","#5a8fd6"];
  let V,moves=0,done=false;
  el.innerHTML=`<div class="rb" id="rb"><div class="rexit">KI ➜</div></div><div class="sbar lobar"><span id="rmv">Lépések: 0</span><button type="button" class="key wide" id="rrs">Újrakezdés ↺</button></div><div class="msg" id="rmg" role="status"></div>`;
@@ -577,7 +597,7 @@ const open=d=>{const x=DAYS[d-1];
  <div class="body"><div class="kicker">December ${d}. · ${d}. fejezet</div><h2 id="ct">${x.t}</h2>${x.p.map(p=>`<p>${p}</p>`).join("")}`;
  if(x.c)h+=`<div class="coupon"><b>🎟️ Kupon: ${x.c[0]}</b>${x.c[1]}<small>${x.c[2]||"Beváltható: Domcicánál, bármikor. Lejárat: soha."}</small></div>`;
  if(x.letter)h+=`<div class="letter">${x.letter.map(p=>`<p>${p}</p>`).join("")}</div>`;
- if(x.song)h+=`<a class="song" href="${x.song[1]}" target="_blank" rel="noopener">${x.song[0]}</a>`;
+ if(x.song)h+=x.song[1].startsWith("yt:")?`<div class="songbox" id="sgb"><button type="button" class="song" id="sgp">▶ ${x.song[0]}</button></div>`:`<a class="song" href="${x.song[1]}" target="_blank" rel="noopener">${x.song[0]}</a>`;
  {const q=Q[d-1],ok=solved.includes(d);
  const qh=`<b>${q[0]}</b><p>${q[1]}</p>`+(q[2]?`<div class="code">${q[2]}</div>`:"");
  h+=`<div class="riddle" id="rd">${qh}`+(ok?`<div class="msg">Megfejtve! A mai betű:<span class="got">${SECRET[d-1]}</span></div>`:q[5]?`<div id="wd"></div><button class="hint" id="rh" type="button">Kérek egy tippet</button><div class="msg" id="rm" role="status"></div>`:(ok?`<div class="msg">Megfejtve! A mai betű:<span class="got">${SECRET[d-1]}</span></div>`:
@@ -585,8 +605,9 @@ const open=d=>{const x=DAYS[d-1];
  if(x.note)h+=`<div class="note"><b>📦 Psszt…</b>${x.note}</div>`;
  h+=`</div>`;card.innerHTML=h;sheet.classList.add("on");sheet.scrollTop=0;$("x").focus();
  $("x").addEventListener("click",close);
+ if($("sgp"))$("sgp").addEventListener("click",()=>{$("sgb").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${x.song[1].slice(3)}?autoplay=1&rel=0&playsinline=1" title="${x.song[0]}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`});
  const win=()=>{if(!solved.includes(d)){solved.push(d);saveS()}const q2=Q[d-1];$("rd").innerHTML=`<b>${q2[0]}</b><p>${q2[1]}</p>`+(q2[2]?`<div class="code">${q2[2]}</div>`:"")+`<div class="msg">Megfejtve! 🎉 A mai betű:<span class="got">${SECRET[d-1]}</span></div>`};
- if($("wd")){$("rh").addEventListener("click",()=>{$("rm").textContent="Tipp: "+Q[d-1][3]});(Q[d-1][5].slide?slider($("wd"),Q[d-1][5].slide,Q[d-1][5].n,win):Q[d-1][5].lock?lockGame($("wd"),Q[d-1][5],win):Q[d-1][5].mm?mastermind($("wd"),Q[d-1][5],win):Q[d-1][5].simon?simonGame($("wd"),Q[d-1][5].simon,win):Q[d-1][5].kart?kartGame($("wd"),Q[d-1][5].kart,win):Q[d-1][5].lights?lightsGame($("wd"),Q[d-1][5].lights,win):Q[d-1][5].nono?nonoGame($("wd"),Q[d-1][5].nono,win):Q[d-1][5].gelato?gelatoGame($("wd"),Q[d-1][5].gelato,win):Q[d-1][5].quiz?quizGame($("wd"),Q[d-1][5].quiz,win):Q[d-1][5].rush?rushGame($("wd"),Q[d-1][5].rush,win):wordle($("wd"),Q[d-1][5],win,Q[d-1][6]))}
+ if($("wd")){$("rh").addEventListener("click",()=>{$("rm").textContent="Tipp: "+Q[d-1][3]});(Q[d-1][5].slide?slider($("wd"),Q[d-1][5].slide,Q[d-1][5].n,win):Q[d-1][5].lock?lockGame($("wd"),Q[d-1][5],win):Q[d-1][5].mm?mastermind($("wd"),Q[d-1][5],win):Q[d-1][5].simon?simonGame($("wd"),Q[d-1][5].simon,win):Q[d-1][5].kart?kartGame($("wd"),Q[d-1][5].kart,win):Q[d-1][5].lights?lightsGame($("wd"),Q[d-1][5].lights,win):Q[d-1][5].nono?nonoGame($("wd"),Q[d-1][5].nono,win):Q[d-1][5].gelato?gelatoGame($("wd"),Q[d-1][5].gelato,win):Q[d-1][5].quiz?quizGame($("wd"),Q[d-1][5].quiz,win):Q[d-1][5].rush?rushGame($("wd"),Q[d-1][5].rush,win):Q[d-1][5].stroke?strokeGame($("wd"),Q[d-1][5].stroke,win):wordle($("wd"),Q[d-1][5],win,Q[d-1][6]))}
  const rf=$("rf");if(rf){let miss=0;
   $("rh").addEventListener("click",()=>{$("rm").textContent="Tipp: "+Q[d-1][3]});
   rf.addEventListener("submit",e=>{e.preventDefault();const v=norm($("ri").value);if(!v)return;
