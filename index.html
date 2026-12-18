@@ -95,6 +95,8 @@ main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:18px 14px
 #stv{display:block;width:100%;height:auto;touch-action:manipulation}#stv .sl{stroke:rgba(255,255,255,.28);stroke-width:1.4;stroke-dasharray:2 2}#stv .su{stroke:#f6cf6b;stroke-width:2.2;stroke-linecap:round;filter:drop-shadow(0 0 2px #f6cf6b)}
 #stv .hit{fill:transparent;cursor:pointer}#stv .star{fill:#cfd8ff;pointer-events:none}#stv .vis .star{fill:#f6cf6b}#stv .cur .star{fill:#fff;filter:drop-shadow(0 0 3px #fff)}
 #stv.bad{animation:shk .45s}#stv.won .su{stroke:#fff}.riddle #stu,.riddle #str{max-width:none;flex:none;padding:0 12px;min-height:40px}
+.skw{width:min(300px,100%);margin:6px auto 4px;border-radius:12px;background:#4a3a2a;border:4px solid #2e2418;padding:3px;touch-action:none}
+#skv{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}.skp{display:grid;grid-template-columns:repeat(3,52px);gap:6px;justify-content:center;margin:8px auto 2px}.riddle .skp .key{max-width:none;min-height:46px;font-size:20px;padding:0}.riddle #sku,.riddle #skr{max-width:none;flex:none;padding:0 12px;min-height:40px}
 .pgw{width:min(320px,100%);margin:6px auto 4px;border-radius:12px;background:#5b3a1e;border:4px solid #3e2712;padding:3px}
 #pgv{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}#pgv .pc{fill:#8a5a2b;stroke:#5b3a1e;stroke-width:.05;cursor:pointer}#pgv .pp{stroke:#c9a273;stroke-width:.26;stroke-linecap:round;fill:none;pointer-events:none}#pgv .w .pp{stroke:#5fc4f0}#pgv .w .pc{fill:#7a5428}
 #pgv.won .pp{stroke:#9fe3ff}.riddle #pgr{max-width:none;flex:none;padding:0 12px;min-height:40px}
@@ -294,7 +296,7 @@ c:["1 db hosszú masszázs","Domcica adja, és akkor váltod be, amikor csak aka
 "Másnap megtalálták a hódot a gátjánál. Szomorúan ült, az egyik pofája feldagadt. Kiderült, hogy a csillogó darabot valami ehetőnek nézte, ráharapott, és azóta fáj a foga.",
 "Ildicica leült mellé a partra, és türelmesen kivárta, amíg a hód hagyta, hogy belenézzen a szájába. Egy apró szilánk szorult be. Egy csipesz, egy mozdulat, kész. A hód hálásan csapott egyet a farkával a vízre, és pont Domcicát találta telibe.",
 "Cserébe odaadta a harmadik darabot. Domcica szerint ez már a második alkalom volt a héten, hogy a folyó személyesen őt választotta. Három darab megvan. Már csak egy hiányzik."]},
-{t:"Hazafelé, üres kézzel?",sc:["🏡","🔍","🐶"],bg:["#e6c2a6","#fcf2ea"],p:[
+{t:"Hazafelé, üres kézzel?",sc:["🏡","🔍","🐶"],bg:["#e6c2a6","#fcf2ea"],art:`<img src="nap18.jpg" alt="Felforgatott lakás: Domcica a hűtőben, Ildicica a mosógépnél gyanakodva néz Fibire, Athos a répás zsákban, Fibi ártatlanul a plafont nézi">`,p:[
 "Az iránytű három darabja hazafelé mutatott. De hová pontosan? A Mikulás csak annyit mondott: „Ahol a legfontosabb dolgok kezdődnek.” Ez nem volt túl sok kapaszkodó.",
 "Otthon mindent átkutattak. Domcica a hűtőt (kétszer, alaposan, közben evett is). Ildicica a szekrényeket, a fiókokat, végül a mosógépet. Athos a répás zsákot, de az inkább uzsonna volt, mint nyomozás. Semmi.",
 "Közben Fibi furcsán viselkedett. Valahányszor szóba került a kert, elfordította a fejét, és nagyon ártatlanul nézett a plafonra. Ildicica, aki elég állatot ismer ahhoz, hogy felismerje a bűntudatot, összehúzta a szemét. „Fibi…” Fibi csóválni kezdett. Nagyon gyorsan."]},
@@ -350,7 +352,7 @@ const Q=[
 ["🏏 Gyors fejszámolás","Egy ütő és egy labda együtt 1100 Ft. Az ütő 1000 Ft-tal drágább, mint a labda. Hány forint a labda?","","Nem 100! Ha a labda x, az ütő x + 1000.",["50"]],
 ["💊 Patikapárok","Ildicica doktornő kiöntötte a gyógyszeres dobozt! Kösd össze az azonos színű tablettákat: húzd az ujjad az egyiktől a párjáig. Az utak nem keresztezhetik egymást, és a végén a tábla minden mezőjének foglaltnak kell lennie. Ha egy utat át akarsz rajzolni, kezdd újra a tablettától.","","A hosszú utak a tábla szélén kanyarognak. Kezdd a legrövidebb párokkal, amiknek csak egy lehetséges útjuk van.",[],{flow:{"N":8,"ends":[[[3,3],[4,4]],[[4,3],[6,3]],[[6,2],[3,2]],[[2,2],[1,7]],[[2,7],[4,7]],[[5,7],[7,6]],[[7,5],[6,1]]]}}],
 ["🦫 A hód csatornái","A hód gátjánál összekuszálódtak a csatornák. Forgasd el a darabokat (koppintásra negyed fordulat), hogy a középső forrásból a víz MINDEN mezőbe eljusson, és sehol ne folyjon ki a semmibe. Amelyik darabba már eljutott a víz, az kék.","","A sarkokban és a széleken csak kevés irányba állhat egy darab, mert kifelé nem vezethet csatorna. Ott kezdd, és haladj befelé!",[],{pipe:{"m":[[2,12,6,12,6,10,12],[6,9,1,5,5,6,9],[3,10,12,7,9,7,12],[4,4,5,7,12,1,5],[3,15,15,9,5,4,1],[6,13,3,12,3,9,4],[1,1,2,11,10,10,9]],"r":[[2,3,2,3,2,1,3],[2,3,2,3,1,3,3],[2,1,3,3,1,3,2],[1,3,1,3,3,3,1],[2,0,0,2,1,1,3],[3,1,1,1,1,2,3],[3,3,3,3,1,3,2]]}}],
-["🔐 ROT13","Minden betű 13-mal eltolva (a 26 betűs ábécében oda-vissza ugyanaz):","U N I N M V X","U→H, N→A… Most épp ezt csinálja kint, remélhetőleg.",["havazik"]],
+["🎁 Fibi rendet rak","A keresgélés után minden ajándékdoboz rossz helyen van. Fibi bűntudatból segít: told vissza vele mindhárom 🎁 dobozt a piros körökbe! Fibi csak tolni tudja a dobozokat, húzni nem, és egyszerre csak egyet. Ha egy doboz sarokba szorul, onnan már nem jön ki, ilyenkor a ↶ gombbal visszaléphetsz. Irányítás: a nyilakkal, vagy húzd az ujjad a táblán.","","Nem minden doboz a legközelebbi körbe való. Mielőtt tolsz, gondold végig, honnan fogod tudni még tolni!",[],{soko:{map:["#######", "#. #  #", "#  @  #", "#$.#. #", "#   # #", "# $$  #", "#     #", "#######"]}}],
 ["📦 Logikai feladat","Három doboz: ALMA, KÖRTE és VEGYES felirattal, de mindhárom felirat rossz. Egyetlen dobozból egyetlen gyümölcsöt húzhatsz, utána mindhármat helyesen kell felcímkézned. Melyik dobozból húzol?","","Abból, amelyikről biztosan tudod, hogy csak egyféle gyümölcs van benne.",["vegyes"]],
 ["➗ Maradékos osztás","Melyik a legkisebb pozitív egész, ami 3-mal osztva 2-t, 4-gyel osztva 3-at, 5-tel osztva 4-et ad maradékul?","","Ha eggyel nagyobb lenne, mindhárommal osztható lenne.",["59"]],
 ["⌨️ Billentyűzet-kód","Minden betű helyett a QWERTZ billentyűzeten tőle eggyel JOBBRA lévőt írták:","G R M X P","G bal szomszédja F. Örökzöld fa, ékezet nélkül.",["fenyo"]],
@@ -368,6 +370,7 @@ const isOpenable=d=>test||(d===1&&Y===2026&&M===10&&D===30)||Y>2026||(Y===2026&&
 const todayN=(Y===2026&&M===11&&D<=24)?D:0;
 let seen=[];try{seen=JSON.parse(localStorage.getItem("ildi-advent")||"[]")}catch(e){}
 const save=()=>{if(test)return;try{localStorage.setItem("ildi-advent",JSON.stringify(seen))}catch(e){}};
+for(let i=1;i<=17;i++){if(!solved.includes(i))solved.push(i);if(!seen.includes(i))seen.push(i)}saveS();save();
 const $=id=>document.getElementById(id);
 if(test)$("test").hidden=false;
 const st=$("status");
@@ -395,6 +398,28 @@ const QZ=[["Hány rénszarvas húzza a Mikulás szánját a klasszikus hagyomán
 ["A rénszarvasoknál kinek nő agancsa?",["Csak a hímeknek","Csak a nőstényeknek","Mindkettőnek","Egyiknek sem"],2],
 ["Milyen nyelven írták eredetileg a Csendes éj című dalt?",["Angol","Német","Latin","Olasz"],1],
 ["Körülbelül mennyi egy egészséges kutya normál testhőmérséklete?",["36,6 °C","37,2 °C","38,5 °C","40,5 °C"],2]];
+const sokoGame=(el,G,onWin)=>{const L=G.map,H=L.length,W=L[0].length;let p,b,mv,hist,done=false;const goal=new Set(),wall=new Set();
+ const reset=()=>{b=new Set();L.forEach((row,y)=>[...row].forEach((ch,x)=>{const k=y+","+x;if(ch==="#")wall.add(k);if(".*+".includes(ch))goal.add(k);if("$*".includes(ch))b.add(k);if("@+".includes(ch))p=[y,x]}));mv=0;hist=[]};reset();
+ el.innerHTML=`<div class="skw"><svg id="skv" viewBox="0 0 ${W} ${H}" role="img" aria-label="Doboztologató tábla"></svg></div><div class="skp"><span></span><button type="button" class="key" data-d="u" aria-label="Fel">▲</button><span></span><button type="button" class="key" data-d="l" aria-label="Balra">◀</button><button type="button" class="key" data-d="d" aria-label="Le">▼</button><button type="button" class="key" data-d="r" aria-label="Jobbra">▶</button></div><div class="sbar lobar"><span id="skc"></span><span><button type="button" class="key wide" id="sku">↶</button> <button type="button" class="key wide" id="skr">Újra</button></span></div><div class="msg" id="skm" role="status"></div>`;
+ const draw=()=>{let h="";for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=y+","+x;
+   if(wall.has(k)){h+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#7a5a3a"/><rect x="${x+.06}" y="${y+.06}" width=".88" height=".4" rx=".05" fill="#8d6b48"/><rect x="${x+.06}" y="${y+.52}" width=".88" height=".4" rx=".05" fill="#8d6b48"/>`;continue}
+   if(L[y][x]===" "&&!goal.has(k)&&!b.has(k)&&!(p[0]===y&&p[1]===x)&&!reach(y,x))continue;
+   h+=`<rect x="${x+.02}" y="${y+.02}" width=".96" height=".96" rx=".08" fill="#f6ead8"/>`;
+   if(goal.has(k))h+=`<circle cx="${x+.5}" cy="${y+.5}" r=".3" fill="none" stroke="#c0392b" stroke-width=".07" stroke-dasharray=".12 .08"/>`;
+   if(b.has(k))h+=`<text x="${x+.5}" y="${y+.56}" font-size=".78" text-anchor="middle" dominant-baseline="middle"${goal.has(k)?' style="filter:drop-shadow(0 0 .08px #27ae60)"':''}>${goal.has(k)?"✅":"🎁"}</text>`}
+  h+=`<text x="${p[1]+.5}" y="${p[0]+.56}" font-size=".8" text-anchor="middle" dominant-baseline="middle">🐶</text>`;
+  $("skv").innerHTML=h;const on=[...b].filter(k=>goal.has(k)).length;$("skc").textContent=`Helyén: ${on}/${goal.size} · Lépés: ${mv}`;
+  if(!done&&on===goal.size){done=true;$("skm").textContent="Minden doboz a helyén! 🎁🎉";setTimeout(onWin,1000)}};
+ const inside=new Set();{const q=[p.slice()];inside.add(p+"");while(q.length){const [y,x]=q.pop();for(const [a,c] of [[1,0],[-1,0],[0,1],[0,-1]]){const k=(y+a)+","+(x+c);if(!wall.has(k)&&!inside.has(k)&&y+a>=0&&y+a<H&&x+c>=0&&x+c<W){inside.add(k);q.push([y+a,x+c])}}}}
+ function reach(y,x){return inside.has(y+","+x)}
+ const DV={u:[-1,0],d:[1,0],l:[0,-1],r:[0,1]};
+ const go=d=>{if(done)return;const [dy,dx]=DV[d],n=[p[0]+dy,p[1]+dx],nk=n+"";if(wall.has(nk))return;
+  if(b.has(nk)){const t=(n[0]+dy)+","+(n[1]+dx);if(wall.has(t)||b.has(t))return;hist.push([p,new Set(b)]);b.delete(nk);b.add(t)}else hist.push([p,new Set(b)]);p=n;mv++;draw()};
+ el.querySelectorAll(".skp .key").forEach(k=>k.addEventListener("click",()=>go(k.dataset.d)));
+ let sx=null,sy=null;const sv=$("skv");sv.addEventListener("pointerdown",e=>{sx=e.clientX;sy=e.clientY});
+ sv.addEventListener("pointerup",e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.max(Math.abs(dx),Math.abs(dy))<18)return;go(Math.abs(dx)>Math.abs(dy)?(dx>0?"r":"l"):(dy>0?"d":"u"))});
+ $("sku").addEventListener("click",()=>{if(done||!hist.length)return;[p,b]=hist.pop();mv++;draw()});
+ $("skr").addEventListener("click",()=>{if(done)return;reset();draw()});draw()};
 const pipeGame=(el,G,onWin)=>{const N=G.m.length,S=[N>>1,N>>1],rot=x=>((x<<1)|(x>>3))&15;let m,mv,done=false;
  const reset=()=>{m=G.m.map((row,r)=>row.map((x,c)=>{for(let k=0;k<G.r[r][c];k++)x=rot(x);return x}));mv=0};reset();
  el.innerHTML=`<div class="pgw"><svg id="pgv" viewBox="0 0 ${N} ${N}" role="img" aria-label="Hódcsatorna tábla"></svg></div><div class="sbar lobar"><span id="pgc"></span><button type="button" class="key wide" id="pgr">Újra</button></div><div class="msg" id="pgm" role="status"></div>`;
@@ -645,7 +670,7 @@ const open=d=>{const x=DAYS[d-1];
  $("x").addEventListener("click",close);
  if($("sgp"))$("sgp").addEventListener("click",()=>{$("sgb").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${x.song[1].slice(3)}?autoplay=1&rel=0&playsinline=1" title="${x.song[0]}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`});
  const win=()=>{if(!solved.includes(d)){solved.push(d);saveS()}const q2=Q[d-1];$("rd").innerHTML=`<b>${q2[0]}</b><p>${q2[1]}</p>`+(q2[2]?`<div class="code">${q2[2]}</div>`:"")+`<div class="msg">Megfejtve! 🎉 A mai betű:<span class="got">${SECRET[d-1]}</span></div>`};
- if($("wd")){$("rh").addEventListener("click",()=>{$("rm").textContent="Tipp: "+Q[d-1][3]});(Q[d-1][5].slide?slider($("wd"),Q[d-1][5].slide,Q[d-1][5].n,win):Q[d-1][5].lock?lockGame($("wd"),Q[d-1][5],win):Q[d-1][5].mm?mastermind($("wd"),Q[d-1][5],win):Q[d-1][5].simon?simonGame($("wd"),Q[d-1][5].simon,win):Q[d-1][5].kart?kartGame($("wd"),Q[d-1][5].kart,win):Q[d-1][5].lights?lightsGame($("wd"),Q[d-1][5].lights,win):Q[d-1][5].nono?nonoGame($("wd"),Q[d-1][5].nono,win):Q[d-1][5].gelato?gelatoGame($("wd"),Q[d-1][5].gelato,win):Q[d-1][5].quiz?quizGame($("wd"),Q[d-1][5].quiz,win):Q[d-1][5].rush?rushGame($("wd"),Q[d-1][5].rush,win):Q[d-1][5].pipe?pipeGame($("wd"),Q[d-1][5].pipe,win):Q[d-1][5].flow?flowGame($("wd"),Q[d-1][5].flow,win):Q[d-1][5].stroke?strokeGame($("wd"),Q[d-1][5].stroke,win):wordle($("wd"),Q[d-1][5],win,Q[d-1][6]))}
+ if($("wd")){$("rh").addEventListener("click",()=>{$("rm").textContent="Tipp: "+Q[d-1][3]});(Q[d-1][5].slide?slider($("wd"),Q[d-1][5].slide,Q[d-1][5].n,win):Q[d-1][5].lock?lockGame($("wd"),Q[d-1][5],win):Q[d-1][5].mm?mastermind($("wd"),Q[d-1][5],win):Q[d-1][5].simon?simonGame($("wd"),Q[d-1][5].simon,win):Q[d-1][5].kart?kartGame($("wd"),Q[d-1][5].kart,win):Q[d-1][5].lights?lightsGame($("wd"),Q[d-1][5].lights,win):Q[d-1][5].nono?nonoGame($("wd"),Q[d-1][5].nono,win):Q[d-1][5].gelato?gelatoGame($("wd"),Q[d-1][5].gelato,win):Q[d-1][5].quiz?quizGame($("wd"),Q[d-1][5].quiz,win):Q[d-1][5].rush?rushGame($("wd"),Q[d-1][5].rush,win):Q[d-1][5].soko?sokoGame($("wd"),Q[d-1][5].soko,win):Q[d-1][5].pipe?pipeGame($("wd"),Q[d-1][5].pipe,win):Q[d-1][5].flow?flowGame($("wd"),Q[d-1][5].flow,win):Q[d-1][5].stroke?strokeGame($("wd"),Q[d-1][5].stroke,win):wordle($("wd"),Q[d-1][5],win,Q[d-1][6]))}
  const rf=$("rf");if(rf){let miss=0;
   $("rh").addEventListener("click",()=>{$("rm").textContent="Tipp: "+Q[d-1][3]});
   rf.addEventListener("submit",e=>{e.preventDefault();const v=norm($("ri").value);if(!v)return;
